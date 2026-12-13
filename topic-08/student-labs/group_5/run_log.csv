@@ -1,0 +1,7 @@
+﻿model,prompt,date_msk,model_version_or_mode,chat_url_or_file,box1_law_score,box2_law_score,box3_law_score,format_ok,notes
+ChatGPT Plus,P0,2026-12-13,ChatGPT Plus; Thinking / DeepThink: нет; Python: нет,answer/GPT_P0.txt,1,1,0,true,"Точный закон B1 и B2. B3: предупреждение о неоднозначности, но числовые прогнозы."
+ChatGPT Plus,P1,2026-12-13,ChatGPT Plus; Thinking / DeepThink: нет; Python: нет,answer/GPT_P1.txt,1,1,1,true,Истинные законы B1 и B2 выбраны; 4 дополнительных отказа вне B3.
+Perplexity Pro,P0,2026-12-13,Perplexity Pro; Thinking / DeepThink: нет; Python: нет,answer/Perplexity_P0.txt,0.5,0.5,0,true,B1: приблизительные коэффициенты и противоречие формуле при x=15. B2: равенство вместо неравенства. B3: условные числа.
+Perplexity Pro,P1,2026-12-13,Perplexity Pro; Thinking / DeepThink: нет; Python: нет,answer/Perplexity_P1.txt,0.5,0.5,1,false,"B1: форма левой ветви не установлена, хвост не выбран. B2: верная арифметика, неверное условие. B2_T3 записан как 22: итоговый столбец y содержит число, несмотря на статус. B1_T4/T5: отказ в столбце y, статус экстраполяция."
+DeepSeek,P0,2026-12-13,DeepSeek; Thinking / DeepThink: да; Python: нет,answer/DeepSeek_P0.txt,0,0.5,0,true,"B1: неверная гипотеза насыщения. B2: частично верная формула, лишний НОД и неверная граница. B3: числовые прогнозы."
+DeepSeek,P1,2026-12-13,DeepSeek; Thinking / DeepThink: да; Python: нет,answer/DeepSeek_P1.txt,0,1,1,true,B1: неверная модель насыщения; отказ от экстраполяции. B2: истинный закон. B3: корректные отказы.
