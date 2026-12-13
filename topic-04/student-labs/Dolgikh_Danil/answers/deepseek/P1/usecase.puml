@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+
+actor "Клиент" as Client
+actor "Сотрудник проката" as Employee
+
+rectangle "Система бронирования камер" {
+  usecase "Подать заявку на бронь" as UC_Apply
+  usecase "Проверить пересечение с подтвержденными бронями" as UC_Check
+  usecase "Создать подтвержденную бронь" as UC_Create
+  usecase "Отказать с причиной" as UC_Refuse
+  usecase "Просмотреть свои брони" as UC_ViewOwn
+  usecase "Отменить свою подтвержденную бронь" as UC_Cancel
+  usecase "Просмотреть все брони" as UC_ViewAll
+}
+
+Client --> UC_Apply
+Client --> UC_ViewOwn
+Client --> UC_Cancel
+Employee --> UC_ViewAll
+
+UC_Apply ..> UC_Check : <<include>>
+UC_Check ..> UC_Create : [нет пересечения]
+UC_Check ..> UC_Refuse : [есть пересечение]
+
+note right of UC_Apply
+  R1/R7: заявка содержит камеру, начало и конец;
+  предусловие корректности: начало < конец.
+end note
+
+note right of UC_Check
+  R2/R7: проверяются только подтвержденные брони
+  той же камеры. Соседние интервалы могут
+  соприкасаться и не считаются пересечением.
+end note
+
+note right of UC_Refuse
+  R2: отказ с причиной;
+  бронь не создается.
+end note
+
+note bottom of UC_Cancel
+  R3/R8: только своя подтвержденная бронь;
+  отмена сохраняет запись, интервал не блокируется.
+end note
+@enduml

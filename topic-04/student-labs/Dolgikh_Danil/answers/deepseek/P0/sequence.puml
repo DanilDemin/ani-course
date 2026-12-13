@@ -1,0 +1,34 @@
+@startuml
+actor Клиент as C
+participant "UI" as UI
+participant "BookingService" as BS
+participant "BookingRepository" as Repo
+
+C -> UI : подать заявку(камера, начало, конец)
+UI -> BS : createBooking(clientId, cameraId, start, end)
+activate BS
+
+BS -> BS : проверить интервал (start < end)
+
+alt интервал некорректен
+  BS --> UI : отказ (причина: некорректный интервал)
+else интервал корректен
+  BS -> Repo : findConfirmedOverlapping(cameraId, start, end)
+  activate Repo
+  Repo --> BS : список пересекающихся броней
+  deactivate Repo
+
+  alt есть пересечение
+    BS --> UI : отказ (причина: пересечение с бронью)
+  else пересечений нет
+    BS -> Repo : save(Booking, status = CONFIRMED)
+    activate Repo
+    Repo --> BS : сохранённая бронь
+    deactivate Repo
+    BS --> UI : бронь подтверждена
+  end
+end
+deactivate BS
+
+UI --> C : результат заявки
+@enduml

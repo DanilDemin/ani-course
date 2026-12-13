@@ -1,0 +1,3 @@
+model,prompt_id,part_A_words,part_B_words,has_B_marker,bleu_body,bleu_raw,chrf2_body,tfidf_cosine,glossary_auto_hits,glossary_manual_score
+deepseek,P1,119,333,True,52.34,52.47,79.76,0.8625,10/10,7.5/10
+deepseek,P2,117,325,True,52.45,53.39,78.10,0.9139,10/10,10.0/10

@@ -1,0 +1,1 @@
+Write an abstract for the scientific article provided below (or attached in article_en.txt). Output only the abstract text.

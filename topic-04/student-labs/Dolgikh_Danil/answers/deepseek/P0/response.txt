@@ -1,0 +1,158 @@
+## 1. Диаграмма вариантов использования
+
+```plantuml
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Клиент" as Client
+actor "Сотрудник проката" as Employee
+
+rectangle "Система бронирования камер" {
+  usecase "Подать заявку на бронь" as UC1
+  usecase "Просмотреть свои брони" as UC2
+  usecase "Отменить подтверждённую бронь" as UC3
+  usecase "Просмотреть все брони" as UC4
+  usecase "Проверить корректность интервала" as UC5
+  usecase "Проверить пересечение с подтверждёнными бронями" as UC6
+  usecase "Создать подтверждённую бронь" as UC7
+  usecase "Отказать с указанием причины" as UC8
+}
+
+Client --> UC1
+Client --> UC2
+Client --> UC3
+Employee --> UC4
+
+UC1 ..> UC5 : <<include>>
+UC1 ..> UC6 : <<include>>
+UC6 ..> UC7 : <<include>> \n[нет пересечений]
+UC6 ..> UC8 : <<extend>> \n[есть пересечение или \nнекорректный интервал]
+
+note bottom of UC6
+  Пересечение проверяется только
+  с подтверждёнными бронями;
+  соседние (соприкасающиеся)
+  интервалы не считаются пересечением
+end note
+@enduml
+```
+
+## 2. Диаграмма классов
+
+```plantuml
+@startuml
+skinparam classAttributeIconSize 0
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+  REJECTED
+}
+
+class Client {
+  - id : UUID
+  - fullName : String
+  - email : String
+  + submitBooking(camera, start, end) : Booking
+  + cancelBooking(booking) : void
+  + getOwnBookings() : List<Booking>
+}
+
+class Camera {
+  - id : UUID
+  - serialNumber : String
+  - model : String
+  + getConfirmedBookings() : List<Booking>
+}
+
+class Booking {
+  - id : UUID
+  - start : DateTime
+  - end : DateTime
+  - status : BookingStatus
+  - rejectionReason : String
+  + isIntervalValid() : boolean
+  + intersects(start, end) : boolean
+  + cancel() : void
+}
+
+Client "1" -- "0..*" Booking : подаёт >
+Camera "1" -- "0..*" Booking : относится к >
+Booking --> BookingStatus : имеет >
+
+note right of Booking::intersects
+  Пересечение: 
+  existing.start < new.end 
+  AND new.start < existing.end.
+  Соприкосновение (end == start)
+  пересечением не является.
+end note
+@enduml
+```
+
+## 3. Диаграмма последовательности — подача заявки
+
+```plantuml
+@startuml
+actor Клиент as C
+participant "UI" as UI
+participant "BookingService" as BS
+participant "BookingRepository" as Repo
+
+C -> UI : подать заявку(камера, начало, конец)
+UI -> BS : createBooking(clientId, cameraId, start, end)
+activate BS
+
+BS -> BS : проверить интервал (start < end)
+
+alt интервал некорректен
+  BS --> UI : отказ (причина: некорректный интервал)
+else интервал корректен
+  BS -> Repo : findConfirmedOverlapping(cameraId, start, end)
+  activate Repo
+  Repo --> BS : список пересекающихся броней
+  deactivate Repo
+
+  alt есть пересечение
+    BS --> UI : отказ (причина: пересечение с бронью)
+  else пересечений нет
+    BS -> Repo : save(Booking, status = CONFIRMED)
+    activate Repo
+    Repo --> BS : сохранённая бронь
+    deactivate Repo
+    BS --> UI : бронь подтверждена
+  end
+end
+deactivate BS
+
+UI --> C : результат заявки
+@enduml
+```
+
+## 4. Диаграмма состояний брони
+
+```plantuml
+@startuml
+[*] --> Проверка : подана заявка
+
+Проверка --> Отклонена : интервал некорректен /\nпересечение с подтверждённой бронью
+Проверка --> Подтверждена : интервал корректен /\nпересечений нет
+
+Подтверждена --> Отменена : клиент отменяет бронь
+Отменена --> [*]
+Отклонена --> [*]
+
+note right of Отменена
+  Запись сохраняется (не удаляется).
+  Отменённая бронь не блокирует
+  интервал и не учитывается
+  при проверке пересечений.
+end note
+
+note right of Подтверждена
+  Только брони в этом состоянии
+  блокируют интервал камеры.
+end note
+@enduml
+```

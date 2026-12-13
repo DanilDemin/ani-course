@@ -1,0 +1,35 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Клиент" as Client
+actor "Сотрудник проката" as Employee
+
+rectangle "Система бронирования камер" {
+  usecase "Подать заявку на бронь" as UC1
+  usecase "Просмотреть свои брони" as UC2
+  usecase "Отменить подтверждённую бронь" as UC3
+  usecase "Просмотреть все брони" as UC4
+  usecase "Проверить корректность интервала" as UC5
+  usecase "Проверить пересечение с подтверждёнными бронями" as UC6
+  usecase "Создать подтверждённую бронь" as UC7
+  usecase "Отказать с указанием причины" as UC8
+}
+
+Client --> UC1
+Client --> UC2
+Client --> UC3
+Employee --> UC4
+
+UC1 ..> UC5 : <<include>>
+UC1 ..> UC6 : <<include>>
+UC6 ..> UC7 : <<include>> \n[нет пересечений]
+UC6 ..> UC8 : <<extend>> \n[есть пересечение или \nнекорректный интервал]
+
+note bottom of UC6
+  Пересечение проверяется только
+  с подтверждёнными бронями;
+  соседние (соприкасающиеся)
+  интервалы не считаются пересечением
+end note
+@enduml

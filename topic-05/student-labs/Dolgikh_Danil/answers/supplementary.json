@@ -1,0 +1,26 @@
+[
+  {
+    "model": "deepseek",
+    "prompt_id": "P0",
+    "rejects_bool_true": true,
+    "rejects_float_1_5": true,
+    "rejects_str_3": true,
+    "resume_after_rejection": true
+  },
+  {
+    "model": "deepseek",
+    "prompt_id": "P1",
+    "rejects_bool_true": false,
+    "rejects_float_1_5": true,
+    "rejects_str_3": true,
+    "resume_after_rejection": true
+  },
+  {
+    "model": "deepseek",
+    "prompt_id": "P2",
+    "rejects_bool_true": true,
+    "rejects_float_1_5": true,
+    "rejects_str_3": true,
+    "resume_after_rejection": true
+  }
+]

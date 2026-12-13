@@ -1,0 +1,3 @@
+model,stage,domain_entities,pk_fk_valid,status_enums,overdose_control,transfer_and_beds,history_preserved,dbdiagram_ok,manual_comment
+deepseek,initial,+,+,+,-,~,~,+,"17 таблиц и 8 enum (30 FK); нет departments.bed_limit, medications.max_daily_dose, prescribed_date в ордерах и истории смен основного диагноза (is_primary без таблицы истории)"
+deepseek,final,+,+,+,+,+,+,+,"18 таблиц и 8 enum (34 FK); суррогатные PK, full_name не unique; добавлены bed_limit, max_daily_dose, prescribed_date с суточной уникальностью и patient_primary_disease_history"

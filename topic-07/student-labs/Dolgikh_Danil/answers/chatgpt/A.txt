@@ -1,0 +1,63 @@
+# **Какими способами уменьшают затраты на дообучение языковых моделей?**
+
+**Основной текст — 188 слов (без списка литературы).**
+
+Главные рычаги — обучать меньше параметров и сокращать память под веса и оптимизатор.
+
+На GLUE адаптеры Houlsby et al. (2019) дали результат в пределах 0,8% от полного fine-tuning, обучая 3,6% параметров на задачу.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://proceedings.mlr.press\&sz=32)
+
+Proceedings of Machine Learning Research
+
+&#x20;Основные веса BERT заморожены, а к слоям добавляются небольшие обучаемые модули, что позволяет использовать общую базовую модель для разных задач.
+
+
+
+Prefix-tuning Li и Liang (2021) показал сопоставимое качество при настройке 0,1% параметров и превзошёл полное дообучение на малых выборках.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://aclanthology.org\&sz=32)
+
+ACL Anthology
+
+&#x20;GPT-2 и BART остаются замороженными; оптимизируется непрерывный префикс виртуальных токенов для генерации и суммаризации.
+
+
+
+LoRA Hu et al. (2022; препринт 2021) сократила для GPT-3 число обучаемых параметров в 10 000 раз, а GPU-память — втрое относительно полного fine-tuning с Adam.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://openreview.net\&sz=32)
+
+openreview\.net
+
+&#x20;Предобученные веса заморожены, обновление кодируется низкоранговыми матрицами, сливаемыми с ними при инференсе.
+
+
+
+QLoRA Dettmers et al. (2023) позволила дообучить модель 65B на одной GPU с 48 ГБ, сохранив качество полного 16-битного дообучения.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://proceedings.neurips.cc\&sz=32)
+
+proceedings.neurips.cc
+
+&#x20;Она замораживает основу в 4-битном виде; NF4, двойная квантизация и paged optimizers экономят память.
+
+
+
+По доле обучаемых параметров Prefix-tuning (0,1%) выглядит экономнее адаптеров Houlsby (3,6%), но сравнение условно: первый подход испытан на GPT-2/BART для генерации, второй — на BERT для GLUE-классификации.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://aclanthology.org\&sz=32)
+
+ACL Anthology+1
+
+
+
+## **Список литературы**
+
+1\. **Neil Houlsby et al.** *Parameter-Efficient Transfer Learning for NLP*. 2019. ICML. [Страница издателя PMLR](https://proceedings.mlr.press/v97/houlsby19a.html?utm_source=chatgpt.com).
+
+2\. **Xiang Lisa Li**, Percy Liang. *Prefix-Tuning: Optimizing Continuous Prompts for Generation*. 2021. ACL. [DOI: 10.18653/v1/2021.acl-long.353](https://doi.org/10.18653/v1/2021.acl-long.353?utm_source=chatgpt.com).
+
+3\. **Edward J. Hu et al.** *LoRA: Low-Rank Adaptation of Large Language Models*. 2022. ICLR (препринт 2021 года). [arXiv:2106.09685](https://arxiv.org/abs/2106.09685?utm_source=chatgpt.com) · [Публикация ICLR](https://openreview.net/forum?id=nZeVKeeFYf9\&utm_source=chatgpt.com).
+
+4\. **Tim Dettmers et al.** *QLoRA: Efficient Finetuning of Quantized LLMs*. 2023. NeurIPS. [Страница публикации](https://proceedings.neurips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html?utm_source=chatgpt.com).

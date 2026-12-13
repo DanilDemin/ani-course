@@ -1,0 +1,21 @@
+model,prompt_id,term_ru,expected_en,found_in_A,found_in_B,matched_variant,manual_score,manual_comment
+deepseek,P1,квазигидродинамические (КГидД) уравнения,quasi-hydrodynamic (QHD) equations,True,False,quasi-hydrodynamic (QHD) equations,1,Точное совпадение в [A]
+deepseek,P1,вязкая несжимаемая жидкость,viscous incompressible liquid,True,True,viscous incompressible fluid,0.5,Общенаучный синоним fluid вместо liquid
+deepseek,P1,круглая труба,round pipe,True,True,circular pipe,0.5,Использован синоним circular pipe вместо round pipe
+deepseek,P1,число Рейнольдса,Reynolds number,True,True,Reynolds number,1,Точное совпадение в [A] и [B]
+deepseek,P1,ламинарный режим,laminar mode,False,True,laminar regime,0.5,В [A] и [B] использовано regime вместо mode
+deepseek,P1,турбулентный режим,turbulent mode,True,True,turbulent regime,0.5,В [A] и [B] использовано regime вместо mode
+deepseek,P1,течение Пуазейля,Poiseuille flow,False,True,Poiseuille flow,1,Точное совпадение в [B]
+deepseek,P1,ламинарно-турбулентный переход,laminar-turbulent transition,False,True,laminar-turbulent transition,1,Точное совпадение в [B]
+deepseek,P1,длина установления,entrance length,False,True,establishment length,0.5,Дословный перевод establishment length вместо entrance length
+deepseek,P1,малые возмущения,small perturbations,True,True,small perturbations,1,Точное совпадение в [A] и [B]
+deepseek,P2,квазигидродинамические (КГидД) уравнения,quasi-hydrodynamic (QHD) equations,True,False,quasi-hydrodynamic (QHD) equations,1,Точное совпадение в [A]
+deepseek,P2,вязкая несжимаемая жидкость,viscous incompressible liquid,True,True,viscous incompressible liquid,1,Строго соблюден термин глоссария (liquid)
+deepseek,P2,круглая труба,round pipe,True,True,round pipe,1,Строго соблюдено round pipe вместо circular pipe
+deepseek,P2,число Рейнольдса,Reynolds number,True,True,Reynolds number,1,Точное совпадение в [A] и [B]
+deepseek,P2,ламинарный режим,laminar mode,False,True,laminar mode,1,Строго соблюдено laminar mode
+deepseek,P2,турбулентный режим,turbulent mode,True,True,turbulent mode,1,Строго соблюдено turbulent mode
+deepseek,P2,течение Пуазейля,Poiseuille flow,False,True,Poiseuille flow,1,Точное совпадение в [B]
+deepseek,P2,ламинарно-турбулентный переход,laminar-turbulent transition,False,True,laminar-turbulent transition,1,Точное совпадение в [B]
+deepseek,P2,длина установления,entrance length,False,True,entrance length,1,Строго заменено на entrance length по глоссарию
+deepseek,P2,малые возмущения,small perturbations,True,True,small perturbations,1,Точное совпадение в [A] и [B]

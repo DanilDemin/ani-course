@@ -1,0 +1,3 @@
+model,prompt_id,exact_model_name,timing_msk,thinking_mode,web_search,chat_mode,notes
+deepseek,P1,DeepSeek (web),2026-12-13 20:15,ON,OFF,new_chat,Базовый перевод без глоссария
+deepseek,P2,DeepSeek (web),2026-12-13 20:16,ON,OFF,new_chat,Перевод с заданным глоссарием (10/10)

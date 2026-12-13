@@ -1,0 +1,13 @@
+[A]
+Title: Numerical Experiment in the Problem of Small Perturbations Propagation in a Round Pipe
+Abstract: The flow of a viscous incompressible isothermal liquid in a round pipe is considered at moderate Reynolds numbers corresponding to laminar and turbulent modes. The problem is solved in an unsteady formulation; a spatial Eulerian coordinate system is used. The quasi-hydrodynamic (QHD) equations are employed as the mathematical algorithm. Within the framework of this algorithm, it is shown for the first time that random perturbations of the inlet velocity in the channel decay at low Reynolds numbers and lead to the formation of a turbulent mode at high Reynolds numbers.
+Keywords: QHD equations of a viscous incompressible liquid, OpenFOAM, round pipe, laminar and turbulent modes
+
+[B]
+The problem of isothermal viscous incompressible liquid flow in a round pipe is well known and is widely used to demonstrate the accuracy of numerical algorithms using laminar flows as an example, as well as the capabilities of algorithms for simulating turbulent flows and laminar-turbulent transition. From the extensive literature on this issue, only the monographs [1-3], recent reviews [4, 5], and articles [6-9] with the bibliographies included therein are cited here.
+
+Pipe flow has the following characteristic features [1-5]: at low Reynolds numbers Re < 2300, laminar Poiseuille flow is formed in the pipe. Small perturbations introduced into it decay along the pipe, and the flow becomes laminar again. The characteristic entrance length L_e for the establishment of the Poiseuille parabola from a certain initial velocity profile at the pipe inlet is determined by the Reynolds number and can be estimated as follows [1-3]: L_e = 0.06 * Re * D (1), where D is the pipe diameter, U is the mean flow velocity, ν is the kinematic viscosity of the liquid, Re = U*D / ν is the Reynolds number.
+
+At high Reynolds numbers Re > 3000, the flow in the pipe transitions to a turbulent mode, which is characterized by statistically stationary velocity fluctuations. The averaged profile of such a flow differs from the Poiseuille parabola and has a logarithmic character. At high Reynolds numbers, the entrance length of such a flow is smaller than that for laminar flow due to the higher effective turbulent viscosity. This length can be estimated by the empirical formula L_e = 1.6 * Re^(1/4) * D (2) or, using the older formula [3], L_e = 4.4 * Re^(1/6) * D.
+
+The turbulent flow mode can be formed from laminar flow by introducing small perturbations into the flow. In contrast to the laminar mode, the introduced perturbations do not decay in the flow, which leads to the formation of time-steady fluctuations of velocity and pressure [4, 5].

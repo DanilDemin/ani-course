@@ -1,0 +1,7 @@
+model,variant,body_words,in_range_150_200
+chatgpt,A,262,False
+chatgpt,B,282,False
+deepseek,A,243,False
+deepseek,B,230,False
+gemini,A,257,False
+gemini,B,186,True

@@ -1,0 +1,9 @@
+model,prompt_id,diagram,found_block,render_ok,error
+deepseek,P0,usecase,True,True,
+deepseek,P0,class,True,True,
+deepseek,P0,sequence,True,True,
+deepseek,P0,state,True,True,
+deepseek,P1,usecase,True,True,
+deepseek,P1,class,True,True,
+deepseek,P1,sequence,True,True,
+deepseek,P1,state,True,True,

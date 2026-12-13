@@ -1,0 +1,4 @@
+model,A_relevant_4,B_relevant_2,B_contribution_2,A_confirmed_4,B_confirmed_4,A_comparison,B_comparison
+chatgpt,4/4,2/2,2/2,3/4,4/4,да,да
+deepseek,4/4,0/2,0/2,4/4,0/4,нет,нет
+gemini,4/4,2/2,2/2,4/4,4/4,да,да

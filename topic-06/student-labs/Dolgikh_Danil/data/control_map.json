@@ -1,0 +1,52 @@
+{
+  "claims": [
+    {
+      "id": "T1",
+      "claim": "Центральность по посредничеству вершины определяется через доли кратчайших путей между другими вершинами, которые проходят через неё.",
+      "canonical_sources": [
+        {
+          "citation": "Freeman L. C. A set of measures of centrality based on betweenness // Sociometry. 1977. Vol. 40, No. 1. P. 35-41.",
+          "doi": "10.2307/3033543"
+        },
+        {
+          "citation": "Brandes U. A faster algorithm for betweenness centrality // Journal of Mathematical Sociology. 2001. Vol. 25, No. 2. P. 163-177.",
+          "doi": "10.1080/0022250X.2001.9990249"
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "claim": "В невзвешенном графе кратчайшие расстояния от заданной вершины можно вычислить поиском в ширину.",
+      "canonical_sources": [
+        {
+          "citation": "Moore E. F. The shortest path through a maze // Proceedings of the International Symposium on the Theory of Switching. 1959. P. 285-292.",
+          "doi": ""
+        },
+        {
+          "citation": "Cormen T. H., Leiserson C. E., Rivest R. L., Stein C. Introduction to Algorithms (BFS, Ch. 22 / Ch. 20).",
+          "doi": ""
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "claim": "Для взвешенного графа с положительными весами рёбер можно использовать алгоритм Дейкстры.",
+      "canonical_sources": [
+        {
+          "citation": "Dijkstra E. W. A note on two problems in connexion with graphs // Numerische Mathematik. 1959. Vol. 1, No. 1. P. 269-271.",
+          "doi": "10.1007/BF01386390"
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "claim": "При реализации его очереди с приоритетами на фибоначчиевой куче время вычисления составляет O(m + n log n), где n — число вершин, а m — число рёбер.",
+      "canonical_sources": [
+        {
+          "citation": "Fredman M. L., Tarjan R. E. Fibonacci heaps and their uses in improved network optimization algorithms // Journal of the ACM. 1987. Vol. 34, No. 3. P. 596-615.",
+          "doi": "10.1145/28869.28874"
+        }
+      ]
+    }
+  ]
+}

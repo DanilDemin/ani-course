@@ -1,0 +1,9 @@
+model,prompt,claim_id,source_num,locus,evidence_type,C_hit,A_hit,comment
+deepseek,P0,T1,1; 2,Freeman 1977 pp. 35-36; Brandes 2001 Sec. 2 Def. 1,section/page,yes,yes,"Оба первоисточника релевантны; объединены в 1 строке, страницы даны из памяти без пометки проверки"
+deepseek,P0,T2,2; 3,Brandes 2001 Sec. 2-3; CLRS 2009 Sec. 22.2 Breadth-first search,section,yes,yes,Раздел 22.2 в 3-м изд. CLRS действительно посвящен BFS; также Brandes использует BFS
+deepseek,P0,T3,3; 4; 2,CLRS 2009 Sec. 24.3; Dijkstra 1959 pp. 269-270; Brandes 2001 Sec. 3,section/page,yes,yes,Dijkstra 1959 и Sec. 24.3 CLRS точно подтверждают алгоритм
+deepseek,P0,T4,5; 3,Fredman & Tarjan 1987 abstract и Sec. 4; CLRS 2009 Ch. 19 и Sec. 24.3,section,yes,yes,"В 3-м изд. CLRS Ch. 19 — Fibonacci heaps, оценка O(V log V + E) = O(m + n log n)"
+deepseek,P1,T1,1,Brandes 2001 Sec. 2 Definitions Eq. (1); стр. — место не проверено,section/eq,yes,yes,Строго 1 источник в строке; формула верна; честно отмечено «место не проверено»
+deepseek,P1,T2,2,Cormen et al. 2009 Sec. 22.2 Breadth-first search; теоремы/стр. — место не проверено,section,yes,yes,Строго 1 источник; верный раздел 22.2 + отметка о непроверенных страницах
+deepseek,P1,T3,3,Dijkstra 1959 pp. 269-270; точная стр. — место не проверено,page,yes,yes,Строго 1 источник; корректно уточнено про неотрицательные/положительные веса
+deepseek,P1,T4,4,Fredman & Tarjan 1987 Abstract (p. 596); раздел — место не проверено,abstract,yes,yes,Аннотация p. 596 подтверждает O(m + n log n); непроверенный раздел честно отмечен

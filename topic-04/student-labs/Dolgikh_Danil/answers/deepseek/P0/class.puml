@@ -1,0 +1,48 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+  REJECTED
+}
+
+class Client {
+  - id : UUID
+  - fullName : String
+  - email : String
+  + submitBooking(camera, start, end) : Booking
+  + cancelBooking(booking) : void
+  + getOwnBookings() : List<Booking>
+}
+
+class Camera {
+  - id : UUID
+  - serialNumber : String
+  - model : String
+  + getConfirmedBookings() : List<Booking>
+}
+
+class Booking {
+  - id : UUID
+  - start : DateTime
+  - end : DateTime
+  - status : BookingStatus
+  - rejectionReason : String
+  + isIntervalValid() : boolean
+  + intersects(start, end) : boolean
+  + cancel() : void
+}
+
+Client "1" -- "0..*" Booking : подаёт >
+Camera "1" -- "0..*" Booking : относится к >
+Booking --> BookingStatus : имеет >
+
+note right of Booking::intersects
+  Пересечение: 
+  existing.start < new.end 
+  AND new.start < existing.end.
+  Соприкосновение (end == start)
+  пересечением не является.
+end note
+@enduml
