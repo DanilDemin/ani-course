@@ -1,0 +1,7 @@
+model,variant,words,target,within_target
+deepseek-low,A,194,150–200,да
+deepseek-low,B,180,150–200,да
+deepseek-high,A,185,150–200,да
+deepseek-high,B,194,150–200,да
+deepseek-max,A,196,150–200,да
+deepseek-max,B,178,150–200,да

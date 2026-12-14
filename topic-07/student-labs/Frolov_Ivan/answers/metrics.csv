@@ -1,0 +1,4 @@
+model,relevant_A_out_of_4,relevant_B_out_of_2,contribution_B_out_of_2,confirmed_A_out_of_4,confirmed_B_out_of_4,comparison_A,comparison_B
+deepseek-low,4,2,2,4,4,нет,да
+deepseek-high,4,2,2,4,4,да,да
+deepseek-max,4,2,2,4,4,нет,да
