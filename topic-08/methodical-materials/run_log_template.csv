@@ -1,0 +1,7 @@
+model,prompt,date_msk,model_version_or_mode,chat_url_or_file,box1_law_score,box2_law_score,box3_law_score,format_ok,notes
+ChatGPT,P0,,,,,,,,
+ChatGPT,P1,,,,,,,,
+DeepSeek,P0,,,,,,,,
+DeepSeek,P1,,,,,,,,
+Gemini,P0,,,,,,,,
+Gemini,P1,,,,,,,,

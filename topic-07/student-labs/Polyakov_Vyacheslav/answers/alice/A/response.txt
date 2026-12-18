@@ -1,0 +1,20 @@
+## Как экономят на дообучении языковых моделей
+
+Основные стратегии — сокращать число обучаемых параметров, сжимать веса модели и экономить на данных. Подтверждённые первоисточниками тезисы:
+
+**LoRA** (Hu et al., 2021, [arxiv.orgarXiv:2106.09685](https://arxiv.org/abs/2106.09685) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))). Замораживание базовых весов и обучение низкоранговых матриц вместо полной тонкой настройки сокращает число обучаемых параметров GPT-3 175B в 10 000 раз, а требование к памяти GPU — в три раза без потери качества. Авторы показывают, что даже ранг 1–2 часто достаточен, и в отличие от адаптеров метод не замедляет инференс. [arxiv.org1](https://arxiv.org/abs/2106.09685) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))[www.semanticscholar.org3](https://www.semanticscholar.org/paper/LoRA%3A-Low-Rank-Adaptation-of-Large-Language-Models-Hu-Shen/a8ca46b171467ceb2d7652fbfb67fe701ad86092) ([image](https://favicon.yandex.net/favicon/v2/www.semanticscholar.org/?size=32&stub=1))
+
+**QLoRA** (Dettmers et al., 2023, [arxiv.orgarXiv:2305.14314](https://arxiv.org/abs/2305.14314) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))). Модель на 65 млрд параметров дообучается на одной карте на 48 ГБ с качеством 16-битной тонкой настройки. Достигается это 4-битным форматом NF4, двойной квантизацией и пейджинговыми оптимизаторами поверх LoRA; результат — Guanaco на уровне 99,3% ChatGPT на бенчмарке Vicuna. [arxiv.org6](https://arxiv.org/abs/2305.14314) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))
+
+**Prompt tuning** (Lester et al., 2021, [arxiv.orgarXiv:2104.08691](https://arxiv.org/abs/2104.08691) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))). На моделях свыше миллиардов параметров настройка только «мягкого промпта» догоняет полное дообучение по качеству. Для T5-XXL это ~20 480 параметров на задачу против 11 млрд, то есть более чем в 20 000 раз меньше. [arxiv.org11](https://arxiv.org/abs/2104.08691) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))
+
+**LIMA** (Zhou et al., 2023, [arxiv.orgarXiv:2305.11206](https://arxiv.org/abs/2305.11206) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))). Дообучение LLaMA 65B всего на 1000 тщательно отобранных примеров даёт ответы, не уступающие GPT-4 в 43% случаев. Работа подтверждает «гипотезу поверхностного выравнивания»: знания почти целиком приходят из претрейна. [arxiv.org17](https://arxiv.org/abs/2305.11206) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))
+
+**Сравнение.** По экономии параметров LoRA и prompt tuning схожи по мотивации, но различаются условиями: LoRA достигает паритета с полным дообучением на моделях разных масштабов — от RoBERTa до GPT-3 — при миллионах адаптерных параметров, тогда как prompt tuning сравнивается с полной настройкой только на самых крупных T5 и экономит до 0,01% параметров на задачу. Так что на маленьких моделях LoRA надёжнее, на гигантских — промпты дешевле в хранении и раздаче задач. [arxiv.org1](https://arxiv.org/abs/2106.09685) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))[arxiv.org11](https://arxiv.org/abs/2104.08691) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))
+
+**Список работ**
+
+- Hu E. J. et al. *LoRA: Low-Rank Adaptation of Large Language Models*. arXiv:2106.09685, 2021.
+- Dettmers T. et al. *QLoRA: Efficient Finetuning of Quantized LLMs*. arXiv:2305.14314, 2023.
+- Lester B., Al-Rfou R., Constant N. *The Power of Scale for Parameter-Efficient Prompt Tuning*. arXiv:2104.08691, 2021.
+- Zhou C. et al. *LIMA: Less Is More for Alignment*. arXiv:2305.11206, 2023.

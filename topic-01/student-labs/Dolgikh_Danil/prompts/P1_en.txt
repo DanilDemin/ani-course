@@ -1,0 +1,12 @@
+Write an academic abstract in English for the scientific article provided below (or attached in the file article_en.txt).
+
+Strict content and formatting constraints:
+1. Structure in strictly one cohesive paragraph following this exact order: subject and objective -> methodology / numerical approach -> key findings -> conclusion / outlook.
+2. Length: 90 to 120 words.
+3. Style: formal, impersonal, passive/scientific English (avoid first-person pronouns such as "we", "our", "I", and phrases like "in this paper"; prefer passive or impersonal constructions such as "this study examines", "is formulated", "are investigated").
+4. Factual grounding: rely solely on the provided article text; do not invent numerical results, datasets, or experimental claims not stated in the source.
+5. Formatting prohibitions: DO NOT include the paper title, "Abstract:" or "Keywords:" headers, bullet/numbered lists, inline citations like [1], LaTeX/math equations, quotation marks, or conversational preamble.
+
+Output ONLY the final abstract text.
+
+[ARTICLE TEXT ATTACHED IN article_en.txt / PASTE BELOW]

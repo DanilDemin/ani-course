@@ -1,0 +1,30 @@
+Analyzed system one data
+Examined the input and output pairs from zero to seven to identify underlying mathematical patterns, noting a transition from rapid growth to a plateau around twenty-four.
+
+Derived piecewise algebraic model
+Calculated a quadratic growth pattern up to five followed by a linear continuation branch with a slope of one to model the data behavior.
+
+Assessed residual noise patterns
+Analyzed alternating residual signs and calculated epistemic uncertainty limits to distinguish high confidence interpolation points from unverified long range extrapolations.
+
+Evaluated system two parameter pairs
+Calculated ordinary least squares regression metrics for data points beyond the transition threshold and inspected discrete input combinations to uncover the underlying operational rules of the second black box system.
+
+Formulated comprehensive system two function
+Identified the exact mathematical operation as the sum of inputs plus their maximum when valid, and established that values return negative one strictly when the first input exceeds twice the second.
+
+Verified system two boundary equations
+Confirmed all fifteen training rows and six test cases by evaluating piecewise domain constraints and establishing that outputs return negative one strictly when the first input exceeds twice the second.
+
+Identified system three multicollinearity
+Discovered that training observations lie strictly on the one-dimensional line where 
+v
+v equals two times 
+u
+u, causing perfect multicollinearity that prevents separating individual variable contributions for off-line test inputs.
+
+Verified system one arithmetic
+Calculated precise numerical outputs for system one control inputs from one point five to fifteen by evaluating the quadratic and linear piecewise formulas against observed residual errors.
+
+Проверены контрольные значения
+Подтверждены числовые результаты для второй системы через граничные условия и вычислена неопределенность для первой и третьей систем ввиду дефицита данных.

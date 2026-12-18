@@ -1,0 +1,7 @@
+************* Module bowling
+bowling.py:12:11: C0123: Use isinstance() rather than type() for a typecheck. (unidiomatic-typecheck)
+bowling.py:32:11: W0125: Using a conditional statement with a constant value (using-constant-test)
+
+-----------------------------------
+Your code has been rated at 9.53/10
+

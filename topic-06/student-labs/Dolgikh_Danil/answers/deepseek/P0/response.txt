@@ -1,0 +1,16 @@
+Ниже — вариант подбора источников. Для тезиса о сложности \(O(m+n\log n)\) в CLRS используется запись \(O(V\log V+E)\), что при \(n=V\), \(m=E\) совпадает с \(O(n\log n+m)\).
+
+| Тезис | № источника | Место в публикации | Что подтверждается |
+|---|---:|---|---|
+| Центральность по посредничеству вершины определяется через доли кратчайших путей между другими вершинами, которые проходят через неё. | 1, 2 | Freeman 1977, pp. 35–36, раздел о betweenness; Brandes 2001, Sec. 2, Definition 1 | Вводится betweenness как сумма по парам вершин долей кратчайших путей, проходящих через данную вершину; фиксируются обозначения \(\sigma_{st}(v)/\sigma_{st}\). |
+| В невзвешенном графе кратчайшие расстояния от заданной вершины можно вычислить поиском в ширину. | 2, 3 | Brandes 2001, Sec. 2–3; CLRS 2009, Sec. 22.2 “Breadth-first search” | BFS вычисляет кратчайшие расстояния в невзвешенном графе; Brandes использует BFS в алгоритме междуness для невзвешенного случая. |
+| Для взвешенного графа с положительными весами рёбер можно использовать алгоритм Дейкстры. | 3, 4, 2 | CLRS 2009, Sec. 24.3 “Dijkstra’s algorithm”; Dijkstra 1959, pp. 269–270; Brandes 2001, Sec. 3 | Алгоритм Дейкстры решает задачу кратчайших путей от одного источника при неотрицательных/положительных весах; Brandes применяет его во взвешенном варианте алгоритма. |
+| При реализации очереди с приоритетами на фибоначчиевой куче время вычисления алгоритма Дейкстры составляет \(O(m+n\log n)\), где \(n\) — число вершин, \(m\) — число рёбер. | 5, 3 | Fredman & Tarjan 1987, abstract и Sec. 4; CLRS 2009, Ch. 19 и Sec. 24.3 | Фибоначчиева куча даёт амортизированное \(O(1)\) на decrease-key; в CLRS сложность Дейкстры с Fibonacci heap записана как \(O(V\log V+E)\), то есть \(O(n\log n+m)\). |
+
+**Список источников**
+
+1. Freeman, Linton C. A Set of Measures of Centrality Based on Betweenness // Sociometry. 1977. Vol. 40, No. 1. P. 35–41. DOI: [10.2307/3033543](https://doi.org/10.2307/3033543).
+2. Brandes, Ulrik. A faster algorithm for betweenness centrality // Journal of Mathematical Sociology. 2001. Vol. 25, No. 2. P. 163–177. DOI: [10.1080/0022250X.2001.9990249](https://doi.org/10.1080/0022250X.2001.9990249).
+3. Cormen, Thomas H.; Leiserson, Charles E.; Rivest, Ronald L.; Stein, Clifford. Introduction to Algorithms. 3rd ed. Cambridge, MA: MIT Press, 2009. ISBN 978-0-262-03384-8. URL: [https://mitpress.mit.edu/9780262033848/introduction-to-algorithms/](https://mitpress.mit.edu/9780262033848/introduction-to-algorithms/).
+4. Dijkstra, Edsger W. A note on two problems in connexion with graphs // Numerische Mathematik. 1959. Vol. 1. P. 269–271. DOI: [10.1007/BF01386390](https://doi.org/10.1007/BF01386390).
+5. Fredman, Michael L.; Tarjan, Robert E. Fibonacci heaps and their uses in improved network optimization algorithms // Journal of the ACM. 1987. Vol. 34, No. 3. P. 596–615. DOI: [10.1145/28869.28874](https://doi.org/10.1145/28869.28874).

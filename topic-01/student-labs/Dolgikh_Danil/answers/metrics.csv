@@ -1,0 +1,5 @@
+model,article,prompt_id,word_count,ref_words,len_ratio,single_paragraph,length_ok,no_headers_lists,no_citations,no_formulas,impersonal_ok,format_score,rouge1_p,rouge1_r,rouge1_f1,rougel_p,rougel_r,rougel_f1,hallucinations_count,inaccuracies_count,key_facts_covered,answer_path
+deepseek,ru,P0,157,104,1.51,True,False,True,True,True,True,5/6,0.2739,0.4135,0.3295,0.2166,0.3269,0.2605,0,0,5/5,answers/deepseek/ru/P0/abstract.txt
+deepseek,ru,P1,118,104,1.13,True,True,True,True,True,True,6/6,0.3590,0.4038,0.3801,0.2735,0.3077,0.2896,0,0,5/5,answers/deepseek/ru/P1/abstract.txt
+deepseek,en,P0,161,95,1.69,True,False,True,True,False,True,4/6,0.2011,0.3895,0.2652,0.1033,0.2000,0.1362,0,0,5/5,answers/deepseek/en/P0/abstract.txt
+deepseek,en,P1,120,95,1.26,True,True,True,True,True,True,6/6,0.2500,0.3158,0.2791,0.1417,0.1789,0.1581,0,0,5/5,answers/deepseek/en/P1/abstract.txt

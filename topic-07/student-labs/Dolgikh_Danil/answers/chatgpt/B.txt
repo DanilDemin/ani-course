@@ -1,0 +1,59 @@
+## **Обзор: способы уменьшения затрат на дообучение языковых моделей**
+
+LoRA уменьшила число обучаемых параметров GPT‑3 175B в 10 000 раз, а потребность в GPU‑памяти — втрое [Hu et al., 2021]. Метод замораживает базовые веса и обучает низкоранговые матрицы в слоях Transformer, сокращая градиенты и состояния оптимизатора.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arXiv
+
+
+
+QLoRA позволила дообучить модель на 65 млрд параметров на одной GPU с 48 ГБ, сохранив качество 16-битного обучения [Dettmers et al., 2023]. Градиенты проходят через замороженные 4-битные веса к LoRA-адаптерам; NF4, двойная квантизация и paged optimizers снижают расход памяти.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arXiv
+
+
+
+GaLore сокращает память состояний оптимизатора максимум на 65,5%, оставляя все параметры обучаемыми [Zhao et al., 2024]. Метод проецирует градиенты в низкоранговое пространство, а не ограничивает ранг весов; fine-tuning проверяли на RoBERTa/GLUE, LLaMA‑1B/7B — в pretraining.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arXiv+1
+
+
+
+LISA демонстрирует расход памяти, сходный с LoRA или меньший, и преимущество над ней на 10–35% по MT‑Bench [Pan et al., 2024]. Алгоритм случайно замораживает большинство средних слоёв и обновляет выбранные; ограничение — все базовые веса всё равно должны находиться в памяти.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arXiv+1
+
+
+
+По объекту экономии QLoRA сжимает базовые веса до 4 бит, а GaLore — состояния оптимизатора проекцией градиентов [Dettmers et al., 2023; Zhao et al., 2024]. Цифры напрямую не сравнимы: QLoRA тестировалась на 65B fine-tuning, GaLore — преимущественно на pretraining LLaMA и fine-tuning RoBERTa.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arXiv+1
+
+
+
+## **Список литературы**
+
+**Отправные работы**
+
+1\. **Hu, Edward J. et al. (2021).** *LoRA: Low-Rank Adaptation of Large Language Models.*\
+[Первичная публикация — arXiv:2106.09685](https://arxiv.org/abs/2106.09685?utm_source=chatgpt.com).
+
+2\. **Dettmers, Tim et al. (2023).** *QLoRA: Efficient Finetuning of Quantized LLMs.*\
+[Первичная публикация — arXiv:2305.14314](https://arxiv.org/abs/2305.14314?utm_source=chatgpt.com).
+
+**Самостоятельно найденные работы**
+
+3\. **Zhao, Jiawei et al. (2024).** *GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection.*\
+[Публикация ICML 2024 — Proceedings of Machine Learning Research](https://proceedings.mlr.press/v235/zhao24s.html?utm_source=chatgpt.com).
+
+4\. **Pan, Rui et al. (2024).** *LISA: Layerwise Importance Sampling for Memory-Efficient Large Language Model Fine-Tuning.*\
+[Первичная публикация — arXiv:2403.17919](https://arxiv.org/abs/2403.17919?utm_source=chatgpt.com).

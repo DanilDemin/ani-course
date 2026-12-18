@@ -1,0 +1,11 @@
+﻿Ключ,Название,URL
+Houlsby,Parameter-Efficient Transfer Learning for NLP,https://arxiv.org/abs/1902.00751
+Lester,The Power of Scale for Parameter-Efficient Prompt Tuning,https://aclanthology.org/2021.emnlp-main.243/
+LoRA,LoRA: Low-Rank Adaptation of Large Language Models,https://arxiv.org/abs/2106.09685
+QLoRA,QLoRA: Efficient Finetuning of Quantized LLMs,https://arxiv.org/abs/2305.14314
+LoftQ,LoRA-Fine-Tuning-Aware Quantization for Large Language Models,https://arxiv.org/abs/2310.08659
+Biderman,LoRA Learns Less and Forgets Less,https://arxiv.org/abs/2405.09673
+Prefix,Prefix-Tuning: Optimizing Continuous Prompts for Generation,https://arxiv.org/abs/2101.00190
+AdaLoRA,Adaptive Budget Allocation for Parameter-Efficient Fine-Tuning,https://arxiv.org/abs/2303.10512
+MeZO,Fine-Tuning Language Models with Just Forward Passes,https://arxiv.org/abs/2305.17333
+GaLore,Memory-Efficient LLM Training by Gradient Low-Rank Projection,https://arxiv.org/abs/2403.03507

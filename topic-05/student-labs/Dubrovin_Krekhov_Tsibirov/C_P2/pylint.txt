@@ -1,0 +1,6 @@
+************* Module bowling
+bowling.py:12:11: C0123: Use isinstance() rather than type() for a typecheck. (unidiomatic-typecheck)
+
+-----------------------------------
+Your code has been rated at 9.76/10
+

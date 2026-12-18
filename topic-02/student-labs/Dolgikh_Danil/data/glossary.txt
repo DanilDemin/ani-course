@@ -1,0 +1,10 @@
+квазигидродинамические (КГидД) уравнения — quasi-hydrodynamic (QHD) equations
+вязкая несжимаемая жидкость — viscous incompressible fluid (в аннотации автора: viscous incompressible liquid)
+круглая труба — round pipe (допустимо circular pipe)
+число Рейнольдса — Reynolds number
+ламинарный режим — laminar mode (допустимо laminar regime)
+турбулентный режим — turbulent mode (допустимо turbulent regime)
+течение Пуазейля — Poiseuille flow
+ламинарно-турбулентный переход — laminar-turbulent transition
+длина установления — entrance length (или establishment length)
+малые возмущения — small perturbations

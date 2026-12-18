@@ -1,0 +1,4 @@
+model,relevant_A_out_of_4,relevant_B_out_of_2,contribution_B_out_of_2,confirmed_A_out_of_4,confirmed_B_out_of_4,comparison_A,comparison_B
+deepseek,4,1,1,4,3,нет,да
+alice,4,2,2,4,4,нет,да
+qwen,4,2,2,4,4,нет,да

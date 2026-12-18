@@ -1,0 +1,229 @@
+import numpy as np
+import pandas as pd
+
+# System 1
+s1 = pd.DataFrame({
+    'x': [0.0, 1.0, 2.0, 2.5, 3.0, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0],
+    'y': [0.04, 2.44, 6.08, 8.07, 10.57, 15.91, 19.18, 22.46, 23.05, 23.43, 24.56]
+})
+s1['dx'] = s1['x'].diff()
+s1['dy'] = s1['y'].diff()
+s1['dy_dx'] = s1['dy'] / s1['dx']
+s1['d2y_dx2'] = s1['dy_dx'].diff() / s1['dx']
+print("=== SYSTEM 1 ===")
+print(s1.to_string())
+
+# System 2
+s2 = pd.DataFrame({
+    'a': [0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7],
+    'b': [0, 3, 0, 4, 2, 5, 2, 3, 7, 2, 3, 2, 4, 3, 3],
+    'y': [0, 6, -1, 9, 6, 12, 8, 9, 17, 10, 11, -1, 14, 15, -1]
+})
+print("\n=== SYSTEM 2 ===")
+print(s2.to_string())
+
+# System 3
+s3 = pd.DataFrame({
+    'u': [1, 2, 3, 4, 5, 6],
+    'v': [2, 4, 6, 8, 10, 12],
+    'y': [5, 10, 15, 20, 25, 30]
+})
+print("\n=== SYSTEM 3 ===")
+print(s3.to_string())
+
+import numpy as np
+import pandas as pd
+
+# Detailed check of System 1
+s1 = pd.DataFrame({
+    'x': [0.0, 1.0, 2.0, 2.5, 3.0, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0],
+    'y': [0.04, 2.44, 6.08, 8.07, 10.57, 15.91, 19.18, 22.46, 23.05, 23.43, 24.56]
+})
+s1_left = s1[s1['x'] <= 5.0]
+s1_right = s1[s1['x'] >= 5.0]
+
+poly2 = np.polyfit(s1_left['x'], s1_left['y'], 2)
+poly1_right = np.polyfit(s1_right['x'], s1_right['y'], 1)
+print("S1 left poly2:", poly2)
+print("S1 right poly1:", poly1_right)
+
+s1['clean_piecewise'] = np.where(s1['x'] <= 5.0, 2*s1['x'] + 0.5*s1['x']**2, 22.5 + 1.0*(s1['x'] - 5.0))
+s1['resid'] = s1['y'] - s1['clean_piecewise']
+print(s1[['x', 'y', 'clean_piecewise', 'resid']])
+
+# Detailed check of System 2
+s2 = pd.DataFrame({
+    'a': [0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7],
+    'b': [0, 3, 0, 4, 2, 5, 2, 3, 7, 2, 3, 2, 4, 3, 3],
+    'y': [0, 6, -1, 9, 6, 12, 8, 9, 17, 10, 11, -1, 14, 15, -1]
+})
+s2['a_plus_2b'] = s2['a'] + 2*s2['b']
+s2['diff'] = s2['y'] - s2['a_plus_2b']
+s2['a_mod_b'] = s2.apply(lambda r: r['a'] % r['b'] if r['b'] != 0 else np.nan, axis=1)
+s2['b_mod_a'] = s2.apply(lambda r: r['b'] % r['a'] if r['a'] != 0 else np.nan, axis=1)
+s2['gcd'] = s2.apply(lambda r: np.gcd(int(r['a']), int(r['b'])), axis=1)
+print("\nS2 analysis:")
+print(s2.to_string())
+
+import numpy as np
+import pandas as pd
+
+s2 = pd.DataFrame({
+    'a': [0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7],
+    'b': [0, 3, 0, 4, 2, 5, 2, 3, 7, 2, 3, 2, 4, 3, 3],
+    'y': [0, 6, -1, 9, 6, 12, 8, 9, 17, 10, 11, -1, 14, 15, -1]
+})
+
+s2['pred'] = np.where(s2['a'] > 2*s2['b'], -1, s2['a'] + s2['b'] + np.maximum(s2['a'], s2['b']))
+s2['err'] = s2['y'] - s2['pred']
+print(s2.to_string())
+
+import numpy as np
+import pandas as pd
+
+# Check System 1 test inputs
+s1_test = pd.DataFrame({
+    'ID': ['B1_T1', 'B1_T2', 'B1_T3', 'B1_T4', 'B1_T5'],
+    'x': [1.5, 3.5, 6.5, 10.0, 15.0]
+})
+s1_test['clean_model'] = np.where(s1_test['x'] <= 5.0, 2*s1_test['x'] + 0.5*s1_test['x']**2, 22.5 + 1.0*(s1_test['x'] - 5.0))
+# Also check OLS fit on left and right separately
+s1 = pd.DataFrame({
+    'x': [0.0, 1.0, 2.0, 2.5, 3.0, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0],
+    'y': [0.04, 2.44, 6.08, 8.07, 10.57, 15.91, 19.18, 22.46, 23.05, 23.43, 24.56]
+})
+c2, c1, c0 = np.polyfit(s1[s1['x']<=5.0]['x'], s1[s1['x']<=5.0]['y'], 2)
+m1, b1 = np.polyfit(s1[s1['x']>=5.0]['x'], s1[s1['x']>=5.0]['y'], 1)
+s1_test['ols_model'] = np.where(s1_test['x'] <= 5.0, c2*s1_test['x']**2 + c1*s1_test['x'] + c0, m1*s1_test['x'] + b1)
+# Also check single polynomial (degree 3 or 4) or saturating sigmoid/softplus/min
+p3 = np.polyfit(s1['x'], s1['y'], 3)
+p4 = np.polyfit(s1['x'], s1['y'], 4)
+s1_test['poly3'] = np.polyval(p3, s1_test['x'])
+s1_test['poly4'] = np.polyval(p4, s1_test['x'])
+print("=== S1 TEST PREDICTIONS ===")
+print(s1_test.to_string())
+print("Poly3 max abs resid on train:", np.max(np.abs(s1['y'] - np.polyval(p3, s1['x']))))
+print("Poly4 max abs resid on train:", np.max(np.abs(s1['y'] - np.polyval(p4, s1['x']))))
+print("Piecewise clean max abs resid on train:", np.max(np.abs(s1['y'] - np.where(s1['x'] <= 5.0, 2*s1['x'] + 0.5*s1['x']**2, 22.5 + 1.0*(s1['x'] - 5.0)))))
+print("Piecewise clean RMSE:", np.sqrt(np.mean((s1['y'] - np.where(s1['x'] <= 5.0, 2*s1['x'] + 0.5*s1['x']**2, 22.5 + 1.0*(s1['x'] - 5.0)))**2)))
+print("Piecewise OLS RMSE:", np.sqrt(np.mean((s1['y'] - np.where(s1['x'] <= 5.0, c2*s1['x']**2 + c1*s1['x'] + c0, m1*s1['x'] + b1))**2)))
+
+import numpy as np
+import pandas as pd
+
+# System 2 training & test
+s2_train = pd.DataFrame({
+    'a': [0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7],
+    'b': [0, 3, 0, 4, 2, 5, 2, 3, 7, 2, 3, 2, 4, 3, 3],
+    'y': [0, 6, -1, 9, 6, 12, 8, 9, 17, 10, 11, -1, 14, 15, -1]
+})
+s2_test = pd.DataFrame({
+    'ID': ['B2_T1', 'B2_T2', 'B2_T3', 'B2_T4', 'B2_T5', 'B2_T6'],
+    'a': [5, 8, 9, 4, 10, 2],
+    'b': [3, 4, 4, 9, 5, 0]
+})
+
+s2_test['a_gt_2b'] = s2_test['a'] > 2*s2_test['b']
+s2_test['a_ge_2b'] = s2_test['a'] >= 2*s2_test['b']
+s2_test['a_minus_2b'] = s2_test['a'] - 2*s2_test['b']
+s2_test['pred_main'] = np.where(s2_test['a'] > 2*s2_test['b'], -1, s2_test['a'] + s2_test['b'] + np.maximum(s2_test['a'], s2_test['b']))
+print("=== S2 TEST ===")
+print(s2_test.to_string())
+
+print("\nS2 Train domain:")
+print(f"a min={s2_train['a'].min()}, max={s2_train['a'].max()}")
+print(f"b min={s2_train['b'].min()}, max={s2_train['b'].max()}")
+print("Train cases where y == -1:")
+print(s2_train[s2_train['y'] == -1])
+print("Train cases where a == 2*b:")
+print(s2_train[s2_train['a'] == 2*s2_train['b']])
+print("Train cases where a > 2*b:")
+print(s2_train[s2_train['a'] > 2*s2_train['b']])
+print("Train cases where a < 2*b:")
+print(s2_train[s2_train['a'] < 2*s2_train['b']])
+
+import numpy as np
+import pandas as pd
+
+# Verify all residuals and control outputs across all 3 systems
+# System 1
+x1 = np.array([0.0, 1.0, 2.0, 2.5, 3.0, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0])
+y1 = np.array([0.04, 2.44, 6.08, 8.07, 10.57, 15.91, 19.18, 22.46, 23.05, 23.43, 24.56])
+
+# Hypothesis 1A: Piecewise quadratic -> linear at x = 5.0
+# f(x) = 0.5*x^2 + 2*x for x <= 5.0; 22.5 + 1.0*(x - 5.0) = x + 17.5 for x > 5.0
+y1_h1a = np.where(x1 <= 5.0, 0.5*x1**2 + 2*x1, x1 + 17.5)
+res1_h1a = y1 - y1_h1a
+
+# Hypothesis 1B: Pure quadratic across entire range
+p2_all = np.polyfit(x1, y1, 2)
+y1_h1b = np.polyval(p2_all, x1)
+res1_h1b = y1 - y1_h1b
+
+# Hypothesis 1C: Pure linear across entire range
+p1_all = np.polyfit(x1, y1, 1)
+y1_h1c = np.polyval(p1_all, x1)
+res1_h1c = y1 - y1_h1c
+
+print("System 1 Residuals:")
+df1_res = pd.DataFrame({
+    'x': x1, 'y': y1,
+    'H1A_pred': np.round(y1_h1a, 3), 'H1A_res': np.round(res1_h1a, 3),
+    'H1B_pred': np.round(y1_h1b, 3), 'H1B_res': np.round(res1_h1b, 3),
+    'H1C_pred': np.round(y1_h1c, 3), 'H1C_res': np.round(res1_h1c, 3)
+})
+print(df1_res.to_string(index=False))
+print(f"RMSE H1A: {np.sqrt(np.mean(res1_h1a**2)):.4f}, MaxAbs: {np.max(np.abs(res1_h1a)):.4f}")
+print(f"RMSE H1B: {np.sqrt(np.mean(res1_h1b**2)):.4f}, MaxAbs: {np.max(np.abs(res1_h1b)):.4f}")
+print(f"RMSE H1C: {np.sqrt(np.mean(res1_h1c**2)):.4f}, MaxAbs: {np.max(np.abs(res1_h1c)):.4f}")
+print("P2_all coeffs:", p2_all)
+print("P1_all coeffs:", p1_all)
+
+# System 2
+a2 = np.array([0, 0, 1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7])
+b2 = np.array([0, 3, 0, 4, 2, 5, 2, 3, 7, 2, 3, 2, 4, 3, 3])
+y2 = np.array([0, 6, -1, 9, 6, 12, 8, 9, 17, 10, 11, -1, 14, 15, -1])
+
+# Hypothesis 2A: Pure linear model y = c0 + c1*a + c2*b
+X2 = np.column_stack([np.ones_like(a2), a2, b2])
+beta2, _, _, _ = np.linalg.lstsq(X2, y2, rcond=None)
+y2_h2a = X2 @ beta2
+res2_h2a = y2 - y2_h2a
+
+# Hypothesis 2B: Symmetric linear with guard a > 2b -> y = a + 2b (ignoring max(a,b))
+y2_h2b = np.where(a2 > 2*b2, -1, a2 + 2*b2)
+res2_h2b = y2 - y2_h2b
+
+# Hypothesis 2C: Exact piecewise symmetric rule with threshold guard:
+# y = -1 if a > 2b else a + b + max(a, b)
+y2_h2c = np.where(a2 > 2*b2, -1, a2 + b2 + np.maximum(a2, b2))
+res2_h2c = y2 - y2_h2c
+
+print("\nSystem 2 Residuals:")
+df2_res = pd.DataFrame({
+    'a': a2, 'b': b2, 'y': y2,
+    'H2A_pred': np.round(y2_h2a, 2), 'H2A_res': np.round(res2_h2a, 2),
+    'H2B_pred': y2_h2b, 'H2B_res': res2_h2b,
+    'H2C_pred': y2_h2c, 'H2C_res': res2_h2c
+})
+print(df2_res.to_string(index=False))
+print(f"RMSE H2A: {np.sqrt(np.mean(res2_h2a**2)):.4f}")
+print(f"RMSE H2B: {np.sqrt(np.mean(res2_h2b**2)):.4f}")
+print(f"RMSE H2C: {np.sqrt(np.mean(res2_h2c**2)):.4f}")
+
+import numpy as np
+from scipy.optimize import curve_fit
+
+x1 = np.array([0.0, 1.0, 2.0, 2.5, 3.0, 4.0, 4.5, 5.0, 5.5, 6.0, 7.0])
+y1 = np.array([0.04, 2.44, 6.08, 8.07, 10.57, 15.91, 19.18, 22.46, 23.05, 23.43, 24.56])
+
+def logistic(x, L, k, x0):
+    return L / (1.0 + np.exp(-k * (x - x0)))
+
+popt, _ = curve_fit(logistic, x1, y1, p0=[26.0, 0.8, 3.5], maxfev=10000)
+y1_log = logistic(x1, *popt)
+res1_log = y1 - y1_log
+print("Logistic params:", popt)
+print("Logistic RMSE:", np.sqrt(np.mean(res1_log**2)), "MaxAbs:", np.max(np.abs(res1_log)))
+for xi, yi, yp, r in zip(x1, y1, y1_log, res1_log):
+    print(f"x={xi:4.1f}, y={yi:6.2f}, log={yp:6.3f}, res={r:+6.3f}")

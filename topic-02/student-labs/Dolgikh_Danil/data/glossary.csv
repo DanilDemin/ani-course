@@ -1,0 +1,11 @@
+term_ru,expected_en,alternatives_en,category
+квазигидродинамические (КГидД) уравнения,quasi-hydrodynamic (QHD) equations,quasi-hydrodynamic equations|QHD equations,Математическая модель
+вязкая несжимаемая жидкость,viscous incompressible liquid,viscous incompressible fluid|incompressible viscous fluid,Физическая среда
+круглая труба,round pipe,circular pipe|cylindrical pipe,Геометрия
+число Рейнольдса,Reynolds number,Reynolds numbers,Безразмерный критерий
+ламинарный режим,laminar mode,laminar regime|laminar flow,Режим течения
+турбулентный режим,turbulent mode,turbulent regime|turbulent flow,Режим течения
+течение Пуазейля,Poiseuille flow,laminar Poiseuille flow,Классическое течение
+ламинарно-турбулентный переход,laminar-turbulent transition,laminar-to-turbulent transition,Физический процесс
+длина установления,entrance length,establishment length|development length,Характеристика течения
+малые возмущения,small perturbations,small disturbances,Входные данные

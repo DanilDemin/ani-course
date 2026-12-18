@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="31" time="0.176" timestamp="2026-12-04T16:19:46.826459+03:00" hostname="WIN-GA8E3A156ID"><testcase classname="test_bowling" name="test_score[zero]" time="0.001" /><testcase classname="test_bowling" name="test_score[ones]" time="0.000" /><testcase classname="test_bowling" name="test_score[open]" time="0.000" /><testcase classname="test_bowling" name="test_score[spare]" time="0.001"><failure message="assert 13 == 16&#10; +  where 13 = score()&#10; +    where score = &lt;bowling.BowlingGame object at 0x000002211DE363C0&gt;.score&#10; +      where &lt;bowling.BowlingGame object at 0x000002211DE363C0&gt; = play([5, 5, 3, 0, 0, 0, ...])">rolls = [5, 5, 3, 0, 0, 0, ...], expected = 16
+
+    @pytest.mark.parametrize(("rolls", "expected"), [
+        ([0]*20, 0), ([1]*20, 20), ([3, 5]*10, 80),
+        ([5, 5, 3, 0]+[0]*16, 16),
+        ([10, 3, 4]+[0]*16, 24),
+        ([10, 10, 3, 4]+[0]*14, 47),
+        ([10]*12, 300), ([5, 5]*10+[5], 150),
+        ([0]*18+[8, 2, 10], 20),
+        ([0]*18+[10, 4, 6], 20),
+        ([0]*18+[10, 10, 8], 28),
+        ([0]*18+[10, 0, 0], 10),
+        ([0]*16+[10, 10, 10, 10], 60),
+        ([0]*18+[9, 0], 9),
+    ], ids=["zero","ones","open","spare","strike","double","perfect","all-spare",
+            "final-spare","final-strike","bonus-reset","bonus-zero","late-strikes",
+            "final-open"])
+    def test_score(rolls, expected):
+&gt;       assert play(rolls).score() == expected
+E       assert 13 == 16
+E        +  where 13 = score()
+E        +    where score = &lt;bowling.BowlingGame object at 0x000002211DE363C0&gt;.score
+E        +      where &lt;bowling.BowlingGame object at 0x000002211DE363C0&gt; = play([5, 5, 3, 0, 0, 0, ...])
+
+..\test_bowling.py:30: AssertionError</failure></testcase><testcase classname="test_bowling" name="test_score[strike]" time="0.000" /><testcase classname="test_bowling" name="test_score[double]" time="0.000" /><testcase classname="test_bowling" name="test_score[perfect]" time="0.000" /><testcase classname="test_bowling" name="test_score[all-spare]" time="0.001"><failure message="assert 105 == 150&#10; +  where 105 = score()&#10; +    where score = &lt;bowling.BowlingGame object at 0x000002211DE36B40&gt;.score&#10; +      where &lt;bowling.BowlingGame object at 0x000002211DE36B40&gt; = play([5, 5, 5, 5, 5, 5, ...])">rolls = [5, 5, 5, 5, 5, 5, ...], expected = 150
+
+    @pytest.mark.parametrize(("rolls", "expected"), [
+        ([0]*20, 0), ([1]*20, 20), ([3, 5]*10, 80),
+        ([5, 5, 3, 0]+[0]*16, 16),
+        ([10, 3, 4]+[0]*16, 24),
+        ([10, 10, 3, 4]+[0]*14, 47),
+        ([10]*12, 300), ([5, 5]*10+[5], 150),
+        ([0]*18+[8, 2, 10], 20),
+        ([0]*18+[10, 4, 6], 20),
+        ([0]*18+[10, 10, 8], 28),
+        ([0]*18+[10, 0, 0], 10),
+        ([0]*16+[10, 10, 10, 10], 60),
+        ([0]*18+[9, 0], 9),
+    ], ids=["zero","ones","open","spare","strike","double","perfect","all-spare",
+            "final-spare","final-strike","bonus-reset","bonus-zero","late-strikes",
+            "final-open"])
+    def test_score(rolls, expected):
+&gt;       assert play(rolls).score() == expected
+E       assert 105 == 150
+E        +  where 105 = score()
+E        +    where score = &lt;bowling.BowlingGame object at 0x000002211DE36B40&gt;.score
+E        +      where &lt;bowling.BowlingGame object at 0x000002211DE36B40&gt; = play([5, 5, 5, 5, 5, 5, ...])
+
+..\test_bowling.py:30: AssertionError</failure></testcase><testcase classname="test_bowling" name="test_score[final-spare]" time="0.000" /><testcase classname="test_bowling" name="test_score[final-strike]" time="0.000" /><testcase classname="test_bowling" name="test_score[bonus-reset]" time="0.000" /><testcase classname="test_bowling" name="test_score[bonus-zero]" time="0.000" /><testcase classname="test_bowling" name="test_score[late-strikes]" time="0.000" /><testcase classname="test_bowling" name="test_score[final-open]" time="0.000" /><testcase classname="test_bowling" name="test_bad_pins[-1]" time="0.000" /><testcase classname="test_bowling" name="test_bad_pins[11]" time="0.000" /><testcase classname="test_bowling" name="test_bad_pins[3]" time="0.000" /><testcase classname="test_bowling" name="test_bad_pins[3.5]" time="0.000" /><testcase classname="test_bowling" name="test_bad_pins[True]" time="0.000"><failure message="Failed: DID NOT RAISE any of (&lt;class 'ValueError'&gt;, &lt;class 'TypeError'&gt;)">pins = True
+
+    @pytest.mark.parametrize("pins", [-1, 11, "3", 3.5, True, None, False])
+    def test_bad_pins(pins):
+&gt;       with pytest.raises((ValueError,TypeError)):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE any of (&lt;class 'ValueError'&gt;, &lt;class 'TypeError'&gt;)
+
+..\test_bowling.py:35: Failed</failure></testcase><testcase classname="test_bowling" name="test_bad_pins[None]" time="0.000" /><testcase classname="test_bowling" name="test_bad_pins[False]" time="0.000"><failure message="Failed: DID NOT RAISE any of (&lt;class 'ValueError'&gt;, &lt;class 'TypeError'&gt;)">pins = False
+
+    @pytest.mark.parametrize("pins", [-1, 11, "3", 3.5, True, None, False])
+    def test_bad_pins(pins):
+&gt;       with pytest.raises((ValueError,TypeError)):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE any of (&lt;class 'ValueError'&gt;, &lt;class 'TypeError'&gt;)
+
+..\test_bowling.py:35: Failed</failure></testcase><testcase classname="test_bowling" name="test_rejected_roll[rolls0-3]" time="0.001" /><testcase classname="test_bowling" name="test_rejected_roll[rolls1-3]" time="0.000" /><testcase classname="test_bowling" name="test_rejected_roll[rolls2-4]" time="0.000" /><testcase classname="test_bowling" name="test_rejected_roll[rolls3-0]" time="0.000" /><testcase classname="test_bowling" name="test_rejected_roll[rolls4-1]" time="0.000" /><testcase classname="test_bowling" name="test_rejected_roll[rolls5-0]" time="0.000" /><testcase classname="test_bowling" name="test_score_before_completion[rolls0]" time="0.000"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">rolls = []
+
+    @pytest.mark.parametrize("rolls", [[], [0]*19, [0]*18+[8,2], [0]*18+[10,7]])
+    def test_score_before_completion(rolls):
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+..\test_bowling.py:50: Failed</failure></testcase><testcase classname="test_bowling" name="test_score_before_completion[rolls1]" time="0.000"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">rolls = [0, 0, 0, 0, 0, 0, ...]
+
+    @pytest.mark.parametrize("rolls", [[], [0]*19, [0]*18+[8,2], [0]*18+[10,7]])
+    def test_score_before_completion(rolls):
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+..\test_bowling.py:50: Failed</failure></testcase><testcase classname="test_bowling" name="test_score_before_completion[rolls2]" time="0.000"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">rolls = [0, 0, 0, 0, 0, 0, ...]
+
+    @pytest.mark.parametrize("rolls", [[], [0]*19, [0]*18+[8,2], [0]*18+[10,7]])
+    def test_score_before_completion(rolls):
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+..\test_bowling.py:50: Failed</failure></testcase><testcase classname="test_bowling" name="test_score_before_completion[rolls3]" time="0.000"><failure message="Failed: DID NOT RAISE &lt;class 'ValueError'&gt;">rolls = [0, 0, 0, 0, 0, 0, ...]
+
+    @pytest.mark.parametrize("rolls", [[], [0]*19, [0]*18+[8,2], [0]*18+[10,7]])
+    def test_score_before_completion(rolls):
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'ValueError'&gt;
+
+..\test_bowling.py:50: Failed</failure></testcase></testsuite></testsuites>

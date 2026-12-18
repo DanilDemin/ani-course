@@ -1,0 +1,3 @@
+model,stage,exact_model_name,timing_msk,thinking_mode,web_search,chat_mode,notes
+deepseek,initial,DeepSeek (web),2026-12-13 20:17,ON,OFF,new_chat,"17 таблиц, 30 FK; без bed_limit, max_daily_dose, prescribed_date и истории смены основного диагноза"
+deepseek,final,DeepSeek (web),2026-12-13 20:22,ON,OFF,same_chat,"Добавлены bed_limit, max_daily_dose, prescribed_date и patient_primary_disease_history (18 таблиц, 34 FK)"

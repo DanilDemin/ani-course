@@ -1,0 +1,6 @@
+************* Module bowling
+bowling.py:32:11: W0125: Using a conditional statement with a constant value (using-constant-test)
+
+-----------------------------------
+Your code has been rated at 9.77/10
+

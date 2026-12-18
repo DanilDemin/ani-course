@@ -1,0 +1,5 @@
+model,article,prompt_id,exact_model_name,timing_msk,thinking_mode,web_search,chat_mode,notes
+deepseek,ru,P0,DeepSeek (web),2026-12-13 20:12,ON,OFF,new_chat,Объём 157 сл. (>130)
+deepseek,ru,P1,DeepSeek (web),2026-12-13 20:06,ON,OFF,new_chat,Формат 6/6 (118 сл.)
+deepseek,en,P0,DeepSeek (web),2026-12-13 20:10,ON,OFF,new_chat,Объём 161 сл. + формулы LaTeX
+deepseek,en,P1,DeepSeek (web),2026-12-13 20:08,ON,OFF,new_chat,Формат 6/6 (120 сл.)

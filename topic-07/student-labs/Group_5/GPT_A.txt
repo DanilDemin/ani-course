@@ -1,0 +1,60 @@
+# **Как уменьшают затраты на дообучение языковых моделей**
+
+Основной подход к сокращению затрат — parameter-efficient fine-tuning (PEFT): вместо изменения всех весов предварительно обученной модели настраивается только небольшая часть параметров. Это снижает требования к памяти и вычислениям, а также упрощает хранение отдельных версий модели для разных задач.
+
+## **Четыре научные работы**
+
+**1. LoRA: Low-Rank Adaptation of Large Language Models.** Первый автор: Edward J. Hu, 2021. [arXiv:2106.09685](https://arxiv.org/abs/2106.09685?utm_source=chatgpt.com).
+
+Авторы показывают, что низкоранговая адаптация позволяет сократить число обучаемых параметров GPT-3 в 10 000 раз, а потребление видеопамяти — втрое относительно полного дообучения с Adam. Метод замораживает исходные веса и обучает небольшие матрицы, представляющие изменение весов. При этом качество на исследованных задачах сопоставимо с полным дообучением.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arxiv.org
+
+
+
+**2. BitFit: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models.** Первый автор: Elad Ben Zaken, 2022. [DOI: 10.18653/v1/2022.acl-short.1](https://doi.org/10.18653/v1/2022.acl-short.1?utm_source=chatgpt.com).
+
+Работа демонстрирует, что настройка только смещений (bias) нейронных слоёв BERT может обеспечить качество, сопоставимое с полным дообучением. Экономия достигается за счёт обновления крайне малого числа параметров. Однако результат особенно актуален для небольших и средних обучающих выборок.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://aclanthology.org\&sz=32)
+
+ACL Anthology
+
+
+
+**3. QLoRA: Efficient Finetuning of Quantized LLMs.** Первый автор: Tim Dettmers, 2023. [arXiv:2305.14314](https://arxiv.org/abs/2305.14314?utm_source=chatgpt.com).
+
+Метод объединяет LoRA с 4-битным квантованием замороженных весов. Дополнительно применяются NF4, двойное квантование и оптимизаторы с постраничным управлением памятью. Авторы продемонстрировали дообучение модели с 65 млрд параметров на одной видеокарте с 48 ГБ памяти без ухудшения качества относительно 16-битного полного дообучения.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arxiv.org
+
+
+
+**4. Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning.** Первый автор: Haokun Liu, 2022. [DOI: 10.52202/068431-0142](https://doi.org/10.52202/068431-0142?utm_source=chatgpt.com).
+
+Авторы предлагают IA³ — настройку обучаемых векторов, масштабирующих внутренние активации модели. Подход уменьшает число изменяемых параметров и вычислительные затраты. На бенчмарке RAFT предложенная схема T-Few превзошла предыдущий лучший результат на 6 процентных пунктов.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://proceedings.neurips.cc\&sz=32)
+
+proceedings.neurips.cc
+
+
+
+**Сравнение.** BitFit и LoRA сокращают число обучаемых параметров, но используют разные механизмы: настройку смещений и низкоранговые матрицы соответственно. QLoRA дополнительно экономит видеопамять за счёт квантования. При этом результаты BitFit получены на BERT, тогда как QLoRA исследует крупные генеративные модели LLaMA и T5. Поэтому напрямую сравнивать заявленную экономию этих методов некорректно.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://arxiv.org\&sz=32)
+
+arxiv.org+2
+
+
+
+### **Список литературы**
+
+1. Hu et al. (2021). [LoRA](https://arxiv.org/abs/2106.09685?utm_source=chatgpt.com).
+2. Ben Zaken et al. (2022). [BitFit](https://doi.org/10.18653/v1/2022.acl-short.1?utm_source=chatgpt.com).
+3. Dettmers et al. (2023). [QLoRA](https://arxiv.org/abs/2305.14314?utm_source=chatgpt.com).
+4. Liu et al. (2022). [IA³ / T-Few](https://doi.org/10.52202/068431-0142?utm_source=chatgpt.com).

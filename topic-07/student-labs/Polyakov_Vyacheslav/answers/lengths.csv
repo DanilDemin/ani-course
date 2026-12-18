@@ -1,0 +1,7 @@
+model,variant,words,target,within_target
+deepseek,A,263,150–200,нет
+deepseek,B,228,150–200,нет
+alice,A,255,150–200,нет
+alice,B,255,150–200,нет
+qwen,A,166,150–200,да
+qwen,B,173,150–200,да

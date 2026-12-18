@@ -1,0 +1,4 @@
+model,prompt_id,syntax_ok,loc_nonempty,tests_passed,tests_total,tpr,cc_max,cc_mean,pylint_score,pylint_E,pylint_W,pylint_R,pylint_C
+deepseek,P0,True,89,31,31,1.0,24,9.0,9.14,0,0,3,4
+deepseek,P1,True,125,31,31,1.0,9,6.0,9.87,0,0,1,0
+deepseek,P2,True,128,31,31,1.0,11,5.0,10.0,0,0,0,0

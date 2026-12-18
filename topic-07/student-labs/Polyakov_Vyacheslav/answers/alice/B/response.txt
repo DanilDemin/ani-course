@@ -1,0 +1,23 @@
+Готово — все четыре первоисточника я открыла и проверила. Вот обзор.
+
+## Как снижают затраты на дообучение LLM
+
+Оба отправных метода бьют по главному источнику расходов — объёму обучаемых параметров и весов в памяти GPU. **LoRA** замораживает предобученные веса и обучает только низкоранговые матрицы-вставки в каждом слое: для GPT-3 175B это даёт снижение числа обучаемых параметров в 10 000 раз и памяти GPU в 3 раза без потери качества на RoBERTa, DeBERTa, GPT-2 и GPT-3. **QLoRA** добавляет квантование: градиенты распространяются через замороженный 4-битный базовый слой в LoRA-адаптеры, что позволяет дообучать модель на 65 млрд параметров на одной 48-гигабайтной GPU, сохраняя качество 16-битного дообучения; модель Guanaco достигла 99,3% уровня ChatGPT после 24 часов на одной GPU. [arxiv.org9](https://arxiv.org/abs/2106.09685) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))[arxiv.org10](https://arxiv.org/abs/2305.14314) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))
+
+**GaLore** показывает, что память экономится и без сокращения параметров: проецируя градиенты на низкоранговые подпространства, метод сокращает память оптимизатора до 65,5% (в 8-битной версии — до 82,5%) при полном обучении и впервые демонстрирует обучение 7B-модели на потребительской RTX 4090. Ограничение: результаты проверены на препротрейне LLaMA 1B/7B на C4 и дообучении RoBERTa, а не на широком наборе инструктивных задач. [arxiv.org2](https://arxiv.org/abs/2403.03507) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))
+
+**Liger Kernel** добавляет третий рычаг — вычисления: слияние Triton-ядер и чанкинг входов дают в среднем +20% к пропускной способности и −60% к памяти GPU против реализаций HuggingFace, не меняя саму математику обучения. [arxiv.org11](https://arxiv.org/abs/2410.10989) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))
+
+По критерию «за счёт чего снижается память» GaLore и Liger Kernel дополняют друг друга: GaLore сжимает состояния оптимизатора ценой низкоранговой проекции и меняющейся динамики обучения, Liger — за счёт эффективности самих операций (активации на чанках), полностью сохраняя вычислительную математику и совместимость с LoRA/QLoRA. Существенное различие условий: цифры GaLore получены в препротрейне на C4 и дообучении RoBERTa, тогда как Liger тестирует интеграцию на разных архитектурах — прямое сопоставление процентов некорректно вне одного стенда. [arxiv.org2](https://arxiv.org/abs/2403.03507) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))[arxiv.org11](https://arxiv.org/abs/2410.10989) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))
+
+## Список литературы
+
+**Отправные:**
+
+- Hu E. J. и др. LoRA: Low-Rank Adaptation of Large Language Models. 2021. [arxiv.orgarXiv:2106.09685](https://arxiv.org/abs/2106.09685) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))
+- Dettmers T. и др. QLoRA: Efficient Finetuning of Quantized LLMs. 2023. [arxiv.orgarXiv:2305.14314](https://arxiv.org/abs/2305.14314) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))
+
+**Найденные:**
+
+- Zhao J. и др. GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection. 2024. [arxiv.orgarXiv:2403.03507](https://arxiv.org/abs/2403.03507) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))
+- Hsu P.-L. и др. Liger Kernel: Efficient Triton Kernels for LLM Training. 2024. [arxiv.orgarXiv:2410.10989](https://arxiv.org/abs/2410.10989) ([image](https://favicon.yandex.net/favicon/v2/arxiv.org/?size=32&stub=1))

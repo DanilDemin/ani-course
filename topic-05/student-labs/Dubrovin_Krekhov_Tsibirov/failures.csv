@@ -1,0 +1,61 @@
+﻿variant,test,failure
+A_P0,test_score[strike],"assert 20 == 24
+ +  where 20 = score()
+ +    where score = <bowling.BowlingGame object at 0x0000019FC7056570>.score
+ +      where <bowling.BowlingGame object at 0x0000019FC7056570> = play([10, 3, 4, 0, 0, 0, ...])"
+A_P0,test_score[double],"assert 40 == 47
+ +  where 40 = score()
+ +    where score = <bowling.BowlingGame object at 0x0000019FC7057230>.score
+ +      where <bowling.BowlingGame object at 0x0000019FC7057230> = play([10, 10, 3, 4, 0, 0, ...])"
+A_P0,test_score[perfect],"assert 210 == 300
+ +  where 210 = score()
+ +    where score = <bowling.BowlingGame object at 0x0000019FC70330B0>.score
+ +      where <bowling.BowlingGame object at 0x0000019FC70330B0> = play([10, 10, 10, 10, 10, 10, ...])"
+A_P0,test_score[late-strikes],"assert 50 == 60
+ +  where 50 = score()
+ +    where score = <bowling.BowlingGame object at 0x0000019FC7056E10>.score
+ +      where <bowling.BowlingGame object at 0x0000019FC7056E10> = play([0, 0, 0, 0, 0, 0, ...])"
+A_P0,test_bad_pins[True],"Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>)"
+A_P0,test_bad_pins[False],"Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>)"
+A_P0,test_rejected_roll[rolls2-4],"Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>)"
+A_P1,test_rejected_roll[rolls2-4],"Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>)"
+B_P0,test_score[perfect],"assert 290 == 300
+ +  where 290 = score()
+ +    where score = <bowling.BowlingGame object at 0x0000023F510968A0>.score
+ +      where <bowling.BowlingGame object at 0x0000023F510968A0> = play([10, 10, 10, 10, 10, 10, ...])"
+B_P0,test_score[all-spare],"assert 145 == 150
+ +  where 145 = score()
+ +    where score = <bowling.BowlingGame object at 0x0000023F510975F0>.score
+ +      where <bowling.BowlingGame object at 0x0000023F510975F0> = play([5, 5, 5, 5, 5, 5, ...])"
+B_P0,test_score[final-spare],"assert 10 == 20
+ +  where 10 = score()
+ +    where score = <bowling.BowlingGame object at 0x0000023F51072FC0>.score
+ +      where <bowling.BowlingGame object at 0x0000023F51072FC0> = play([0, 0, 0, 0, 0, 0, ...])"
+B_P0,test_score[final-strike],"assert 14 == 20
+ +  where 14 = score()
+ +    where score = <bowling.BowlingGame object at 0x0000023F51096420>.score
+ +      where <bowling.BowlingGame object at 0x0000023F51096420> = play([0, 0, 0, 0, 0, 0, ...])"
+B_P0,test_score[bonus-reset],"assert 20 == 28
+ +  where 20 = score()
+ +    where score = <bowling.BowlingGame object at 0x0000023F51097170>.score
+ +      where <bowling.BowlingGame object at 0x0000023F51097170> = play([0, 0, 0, 0, 0, 0, ...])"
+B_P0,test_score[late-strikes],"assert 50 == 60
+ +  where 50 = score()
+ +    where score = <bowling.BowlingGame object at 0x0000023F510FC2C0>.score
+ +      where <bowling.BowlingGame object at 0x0000023F510FC2C0> = play([0, 0, 0, 0, 0, 0, ...])"
+B_P0,test_rejected_roll[rolls2-4],"Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>)"
+B_P1,test_rejected_roll[rolls2-4],"Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>)"
+C_P0,test_score[spare],"assert 13 == 16
+ +  where 13 = score()
+ +    where score = <bowling.BowlingGame object at 0x000002211DE363C0>.score
+ +      where <bowling.BowlingGame object at 0x000002211DE363C0> = play([5, 5, 3, 0, 0, 0, ...])"
+C_P0,test_score[all-spare],"assert 105 == 150
+ +  where 105 = score()
+ +    where score = <bowling.BowlingGame object at 0x000002211DE36B40>.score
+ +      where <bowling.BowlingGame object at 0x000002211DE36B40> = play([5, 5, 5, 5, 5, 5, ...])"
+C_P0,test_bad_pins[True],"Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>)"
+C_P0,test_bad_pins[False],"Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>)"
+C_P0,test_score_before_completion[rolls0],Failed: DID NOT RAISE <class 'ValueError'>
+C_P0,test_score_before_completion[rolls1],Failed: DID NOT RAISE <class 'ValueError'>
+C_P0,test_score_before_completion[rolls2],Failed: DID NOT RAISE <class 'ValueError'>
+C_P0,test_score_before_completion[rolls3],Failed: DID NOT RAISE <class 'ValueError'>

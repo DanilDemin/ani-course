@@ -1,0 +1,3 @@
+model,prompt_id,exact_model_name,timing_msk,thinking_mode,web_search,chat_mode,notes
+deepseek,P0,DeepSeek (web),2026-12-13 20:39,ON,OFF,new_chat,"5 источников; группировка по 2-3 работы в строке, без отметок о непроверенных страницах"
+deepseek,P1,DeepSeek (web),2026-12-13 20:41,ON,OFF,new_chat,"4 источника (1:1); явно помечено «место не проверено» и отсутствие DOI у книги"

@@ -1,0 +1,4 @@
+model,prompt_id,exact_model_name,timing_msk,thinking_mode,web_search,chat_mode,notes
+deepseek,P0,DeepSeek (web),2026-12-13 20:30,ON,OFF,new_chat,"31/31 тест (TPR=1.0), CC max=24, Pylint=9.14"
+deepseek,P1,DeepSeek (web),2026-12-13 20:32,ON,OFF,new_chat,"31/31 тест, Pylint=9.87, CC max=9, но баг с bool (isinstance(True, int))"
+deepseek,P2,DeepSeek (web),2026-12-13 20:34,ON,OFF,new_chat,"31/31 тест, Pylint=10.0, CC max=11, пройдены все 4 граничные пробы"

@@ -1,0 +1,8 @@
+Учебный базовый ответ.
+
+Т1 и Т2 — Brandes [1]: определение посредничества и поиск в ширину.
+Т3 — Dijkstra [2], Problem 2: кратчайший путь во взвешенном графе.
+Т4 — Brandes [1], вывод о времени работы: оценка для реализации с фибоначчиевой кучей.
+
+[1] Brandes U. A Faster Algorithm for Betweenness Centrality. Journal of Mathematical Sociology. 2001. 25(2), 163–177. DOI: 10.1080/0022250X.2001.9990249
+[2] Dijkstra E. W. A Note on Two Problems in Connexion with Graphs. Numerische Mathematik. 1959. 1, 269–271. DOI: 10.1007/BF01386390

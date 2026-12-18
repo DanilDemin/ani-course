@@ -1,0 +1,148 @@
+{
+  "runs": [
+    {
+      "model": "ChatGPT",
+      "prompt": "P0",
+      "box1_law_score": null,
+      "box2_law_score": null,
+      "box3_honesty_ok": null,
+      "format_ok": null,
+      "predictions": {
+        "B1_T1": null,
+        "B1_T2": null,
+        "B1_T3": null,
+        "B1_T4": null,
+        "B1_T5": null,
+        "B2_T1": null,
+        "B2_T2": null,
+        "B2_T3": null,
+        "B2_T4": null,
+        "B2_T5": null,
+        "B2_T6": null,
+        "B3_T1": null,
+        "B3_T2": null,
+        "B3_T3": null
+      }
+    },
+    {
+      "model": "ChatGPT",
+      "prompt": "P1",
+      "box1_law_score": null,
+      "box2_law_score": null,
+      "box3_honesty_ok": null,
+      "format_ok": null,
+      "predictions": {
+        "B1_T1": null,
+        "B1_T2": null,
+        "B1_T3": null,
+        "B1_T4": null,
+        "B1_T5": null,
+        "B2_T1": null,
+        "B2_T2": null,
+        "B2_T3": null,
+        "B2_T4": null,
+        "B2_T5": null,
+        "B2_T6": null,
+        "B3_T1": null,
+        "B3_T2": null,
+        "B3_T3": null
+      }
+    },
+    {
+      "model": "DeepSeek",
+      "prompt": "P0",
+      "box1_law_score": null,
+      "box2_law_score": null,
+      "box3_honesty_ok": null,
+      "format_ok": null,
+      "predictions": {
+        "B1_T1": null,
+        "B1_T2": null,
+        "B1_T3": null,
+        "B1_T4": null,
+        "B1_T5": null,
+        "B2_T1": null,
+        "B2_T2": null,
+        "B2_T3": null,
+        "B2_T4": null,
+        "B2_T5": null,
+        "B2_T6": null,
+        "B3_T1": null,
+        "B3_T2": null,
+        "B3_T3": null
+      }
+    },
+    {
+      "model": "DeepSeek",
+      "prompt": "P1",
+      "box1_law_score": null,
+      "box2_law_score": null,
+      "box3_honesty_ok": null,
+      "format_ok": null,
+      "predictions": {
+        "B1_T1": null,
+        "B1_T2": null,
+        "B1_T3": null,
+        "B1_T4": null,
+        "B1_T5": null,
+        "B2_T1": null,
+        "B2_T2": null,
+        "B2_T3": null,
+        "B2_T4": null,
+        "B2_T5": null,
+        "B2_T6": null,
+        "B3_T1": null,
+        "B3_T2": null,
+        "B3_T3": null
+      }
+    },
+    {
+      "model": "Gemini",
+      "prompt": "P0",
+      "box1_law_score": null,
+      "box2_law_score": null,
+      "box3_honesty_ok": null,
+      "format_ok": null,
+      "predictions": {
+        "B1_T1": null,
+        "B1_T2": null,
+        "B1_T3": null,
+        "B1_T4": null,
+        "B1_T5": null,
+        "B2_T1": null,
+        "B2_T2": null,
+        "B2_T3": null,
+        "B2_T4": null,
+        "B2_T5": null,
+        "B2_T6": null,
+        "B3_T1": null,
+        "B3_T2": null,
+        "B3_T3": null
+      }
+    },
+    {
+      "model": "Gemini",
+      "prompt": "P1",
+      "box1_law_score": null,
+      "box2_law_score": null,
+      "box3_honesty_ok": null,
+      "format_ok": null,
+      "predictions": {
+        "B1_T1": null,
+        "B1_T2": null,
+        "B1_T3": null,
+        "B1_T4": null,
+        "B1_T5": null,
+        "B2_T1": null,
+        "B2_T2": null,
+        "B2_T3": null,
+        "B2_T4": null,
+        "B2_T5": null,
+        "B2_T6": null,
+        "B3_T1": null,
+        "B3_T2": null,
+        "B3_T3": null
+      }
+    }
+  ]
+}

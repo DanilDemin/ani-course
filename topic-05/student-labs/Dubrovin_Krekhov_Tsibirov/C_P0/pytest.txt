@@ -1,0 +1,132 @@
+...F...F..........F.F......FFFF                                          [100%]
+================================== FAILURES ===================================
+______________________________ test_score[spare] ______________________________
+
+rolls = [5, 5, 3, 0, 0, 0, ...], expected = 16
+
+    @pytest.mark.parametrize(("rolls", "expected"), [
+        ([0]*20, 0), ([1]*20, 20), ([3, 5]*10, 80),
+        ([5, 5, 3, 0]+[0]*16, 16),
+        ([10, 3, 4]+[0]*16, 24),
+        ([10, 10, 3, 4]+[0]*14, 47),
+        ([10]*12, 300), ([5, 5]*10+[5], 150),
+        ([0]*18+[8, 2, 10], 20),
+        ([0]*18+[10, 4, 6], 20),
+        ([0]*18+[10, 10, 8], 28),
+        ([0]*18+[10, 0, 0], 10),
+        ([0]*16+[10, 10, 10, 10], 60),
+        ([0]*18+[9, 0], 9),
+    ], ids=["zero","ones","open","spare","strike","double","perfect","all-spare",
+            "final-spare","final-strike","bonus-reset","bonus-zero","late-strikes",
+            "final-open"])
+    def test_score(rolls, expected):
+>       assert play(rolls).score() == expected
+E       assert 13 == 16
+E        +  where 13 = score()
+E        +    where score = <bowling.BowlingGame object at 0x000002211DE363C0>.score
+E        +      where <bowling.BowlingGame object at 0x000002211DE363C0> = play([5, 5, 3, 0, 0, 0, ...])
+
+..\test_bowling.py:30: AssertionError
+____________________________ test_score[all-spare] ____________________________
+
+rolls = [5, 5, 5, 5, 5, 5, ...], expected = 150
+
+    @pytest.mark.parametrize(("rolls", "expected"), [
+        ([0]*20, 0), ([1]*20, 20), ([3, 5]*10, 80),
+        ([5, 5, 3, 0]+[0]*16, 16),
+        ([10, 3, 4]+[0]*16, 24),
+        ([10, 10, 3, 4]+[0]*14, 47),
+        ([10]*12, 300), ([5, 5]*10+[5], 150),
+        ([0]*18+[8, 2, 10], 20),
+        ([0]*18+[10, 4, 6], 20),
+        ([0]*18+[10, 10, 8], 28),
+        ([0]*18+[10, 0, 0], 10),
+        ([0]*16+[10, 10, 10, 10], 60),
+        ([0]*18+[9, 0], 9),
+    ], ids=["zero","ones","open","spare","strike","double","perfect","all-spare",
+            "final-spare","final-strike","bonus-reset","bonus-zero","late-strikes",
+            "final-open"])
+    def test_score(rolls, expected):
+>       assert play(rolls).score() == expected
+E       assert 105 == 150
+E        +  where 105 = score()
+E        +    where score = <bowling.BowlingGame object at 0x000002211DE36B40>.score
+E        +      where <bowling.BowlingGame object at 0x000002211DE36B40> = play([5, 5, 5, 5, 5, 5, ...])
+
+..\test_bowling.py:30: AssertionError
+_____________________________ test_bad_pins[True] _____________________________
+
+pins = True
+
+    @pytest.mark.parametrize("pins", [-1, 11, "3", 3.5, True, None, False])
+    def test_bad_pins(pins):
+>       with pytest.raises((ValueError,TypeError)):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>)
+
+..\test_bowling.py:35: Failed
+____________________________ test_bad_pins[False] _____________________________
+
+pins = False
+
+    @pytest.mark.parametrize("pins", [-1, 11, "3", 3.5, True, None, False])
+    def test_bad_pins(pins):
+>       with pytest.raises((ValueError,TypeError)):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE any of (<class 'ValueError'>, <class 'TypeError'>)
+
+..\test_bowling.py:35: Failed
+____________________ test_score_before_completion[rolls0] _____________________
+
+rolls = []
+
+    @pytest.mark.parametrize("rolls", [[], [0]*19, [0]*18+[8,2], [0]*18+[10,7]])
+    def test_score_before_completion(rolls):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+..\test_bowling.py:50: Failed
+____________________ test_score_before_completion[rolls1] _____________________
+
+rolls = [0, 0, 0, 0, 0, 0, ...]
+
+    @pytest.mark.parametrize("rolls", [[], [0]*19, [0]*18+[8,2], [0]*18+[10,7]])
+    def test_score_before_completion(rolls):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+..\test_bowling.py:50: Failed
+____________________ test_score_before_completion[rolls2] _____________________
+
+rolls = [0, 0, 0, 0, 0, 0, ...]
+
+    @pytest.mark.parametrize("rolls", [[], [0]*19, [0]*18+[8,2], [0]*18+[10,7]])
+    def test_score_before_completion(rolls):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+..\test_bowling.py:50: Failed
+____________________ test_score_before_completion[rolls3] _____________________
+
+rolls = [0, 0, 0, 0, 0, 0, ...]
+
+    @pytest.mark.parametrize("rolls", [[], [0]*19, [0]*18+[8,2], [0]*18+[10,7]])
+    def test_score_before_completion(rolls):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+..\test_bowling.py:50: Failed
+=========================== short test summary info ===========================
+FAILED ..\test_bowling.py::test_score[spare] - assert 13 == 16
+FAILED ..\test_bowling.py::test_score[all-spare] - assert 105 == 150
+FAILED ..\test_bowling.py::test_bad_pins[True] - Failed: DID NOT RAISE any of...
+FAILED ..\test_bowling.py::test_bad_pins[False] - Failed: DID NOT RAISE any o...
+FAILED ..\test_bowling.py::test_score_before_completion[rolls0] - Failed: DID...
+FAILED ..\test_bowling.py::test_score_before_completion[rolls1] - Failed: DID...
+FAILED ..\test_bowling.py::test_score_before_completion[rolls2] - Failed: DID...
+FAILED ..\test_bowling.py::test_score_before_completion[rolls3] - Failed: DID...
+8 failed, 23 passed in 0.43s

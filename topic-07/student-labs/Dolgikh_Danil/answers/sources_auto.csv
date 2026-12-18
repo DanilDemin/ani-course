@@ -1,0 +1,18 @@
+model,variant,idx,url,resolved_title,resolved_year,status
+chatgpt,A,1,https://proceedings.mlr.press/v97/houlsby19a.html,,,url_only
+chatgpt,A,2,https://doi.org/10.18653/v1/2021.acl-long.353,Prefix-Tuning: Optimizing Continuous Prompts for Generation,2021,exists
+chatgpt,A,3,https://arxiv.org/abs/2106.09685,LoRA: Low-Rank Adaptation of Large Language Models,2021,exists
+chatgpt,A,4,https://openreview.net/forum,,,url_only
+chatgpt,A,5,https://proceedings.neurips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html,,,url_only
+chatgpt,B,1,https://arxiv.org/abs/2106.09685,LoRA: Low-Rank Adaptation of Large Language Models,2021,exists
+chatgpt,B,2,https://arxiv.org/abs/2305.14314,QLoRA: Efficient Finetuning of Quantized LLMs,2023,exists
+chatgpt,B,3,https://proceedings.mlr.press/v235/zhao24s.html,,,url_only
+chatgpt,B,4,https://arxiv.org/abs/2403.17919,LISA: Layerwise Importance Sampling for Memory-Efficient Large Language Model Fine-Tuning,2024,exists
+gemini,A,1,https://doi.org/10.18653/v1/2021.acl-long.353,Prefix-Tuning: Optimizing Continuous Prompts for Generation,2021,exists
+gemini,A,2,https://doi.org/10.48550/arXiv.2106.09685,LoRA: Low-Rank Adaptation of Large Language Models,2021,exists
+gemini,A,3,https://doi.org/10.48550/arXiv.2305.14314,QLoRA: Efficient Finetuning of Quantized LLMs,2023,exists
+gemini,A,4,https://doi.org/10.48550/arXiv.2403.03507,GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection,2024,exists
+gemini,B,1,https://arxiv.org/abs/2106.09685,LoRA: Low-Rank Adaptation of Large Language Models,2021,exists
+gemini,B,2,https://arxiv.org/abs/2305.14314,QLoRA: Efficient Finetuning of Quantized LLMs,2023,exists
+gemini,B,3,https://arxiv.org/abs/2402.09353,DoRA: Weight-Decomposed Low-Rank Adaptation,2024,exists
+gemini,B,4,https://arxiv.org/abs/2403.03507,GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection,2024,exists
