@@ -1,0 +1,3 @@
+﻿model,prompt,model_version_or_mode,chat_url_or_file,box1_law_score,box2_law_score,box3_law_score,format_ok,notes,thinking_enabled
+GPT-6.2 Sol,P0,Medium,Ответы/P0.md,1,1,1,true,"Числа перенесены с округлением оригинала. Для B3_T2 и B3_T3 даны разные числа в двух гипотезах, без выбора одного.",true
+GPT-6.2 Sol,P1,Medium,Ответы/P1.md,1,1,1,true,Все 14 строк итоговой таблицы имеют отказ. Условные числа из столбца правила не заменяют прогнозы в основном расчёте.,true
