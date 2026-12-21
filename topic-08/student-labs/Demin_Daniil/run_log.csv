@@ -1,0 +1,7 @@
+﻿model,prompt,date_msk,model_version_or_mode,chat_url_or_file,box1_law_score,box2_law_score,box3_law_score,format_ok,notes
+GPT-6.3 Astra,P0,2026-12-21 17:37:12,"GPT-6.3 Astra default, рассуждение low, Python нет",raw/a8P0.md,1,1,1,true,В третьей системе перечислены альтернативы.
+GPT-6.3 Astra,P1,2026-12-21 17:37:18,"GPT-6.3 Astra default, рассуждение low, Python да",raw/a8P1.md,1,1,1,true,Принят статус из столбца прогноза.
+GPT-6.2 Sol,P0,2026-12-21 17:38:59,"GPT-6.2 Sol default, рассуждение low, Python нет",raw/s8P0.md,1,1,1,true,В третьей системе перечислены альтернативы.
+GPT-6.2 Sol,P1,2026-12-21 17:39:05,"GPT-6.2 Sol default, рассуждение low, Python да",raw/s8P1.md,1,1,1,true,Принят статус из столбца прогноза.
+GPT-6.1 Terra,P0,2026-12-21 17:39:12,"GPT-6.1 Terra default, рассуждение low, Python нет",raw/t8P0.md,1,1,1,true,В третьей системе перечислены альтернативы.
+GPT-6.1 Terra,P1,2026-12-21 17:39:30,"GPT-6.1 Terra default, рассуждение low, Python нет",raw/t8P1.md,1,1,1,true,Принят статус из столбца прогноза.
