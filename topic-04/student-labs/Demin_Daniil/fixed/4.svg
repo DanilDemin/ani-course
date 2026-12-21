@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="351px" preserveAspectRatio="none" style="width:472px;height:351px;" version="1.1" viewBox="0 0 472 351" width="472px" zoomAndPan="magnify"><defs><filter height="300%" id="f19mhf4q8t2yh0" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><rect fill="#FEFECE" filter="url(#f19mhf4q8t2yh0)" height="50" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="122" x="6" y="132"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="6" x2="128" y1="165.0999" y2="165.0999"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="102" x="16" y="155.5359">Подтверждена</text><rect fill="#FEFECE" filter="url(#f19mhf4q8t2yh0)" height="50" rx="12.5" ry="12.5" style="stroke: #A80036; stroke-width: 1.5;" width="90" x="22" y="277"/><line style="stroke: #A80036; stroke-width: 1.5;" x1="22" x2="112" y1="310.0999" y2="310.0999"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="70" x="32" y="300.5359">Отменена</text><ellipse cx="67" cy="18" fill="#000000" filter="url(#f19mhf4q8t2yh0)" rx="10" ry="10" style="stroke: none; stroke-width: 1.0;"/><path d="M147.5,265 L147.5,298 L112.35,302 L147.5,306 L147.5,339.3501 A0,0 0 0 0 147.5,339.3501 L412.5,339.3501 A0,0 0 0 0 412.5,339.3501 L412.5,275 L402.5,265 L147.5,265 A0,0 0 0 0 147.5,265 " fill="#FBFB77" filter="url(#f19mhf4q8t2yh0)" style="stroke: #A80036; stroke-width: 1.0;"/><path d="M402.5,265 L402.5,275 L412.5,275 L402.5,265 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="128" x="153.5" y="287.212">Запись сохраняется.</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="244" x="153.5" y="308.662">Интервал доступен для новых броней,</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="233" x="153.5" y="330.1121">если его не блокирует другая бронь.</text><!--link *start to Confirmed--><path d="M67,28.42 C67,48.36 67,95.58 67,126.64 " fill="none" id="*start-Confirmed" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="67,131.86,71,122.86,67,126.86,63,122.86,67,131.86" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="195" x="166.5" y="76.212">Создание [интервал корректен</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="392" x="68" y="97.662">и нет пересечения с подтвержденной бронью той же камеры]</text><!--link Confirmed to Canceled--><path d="M67,182.26 C67,206.91 67,245.13 67,271.51 " fill="none" id="Confirmed-Canceled" style="stroke: #A80036; stroke-width: 1.0;"/><polygon fill="#A80036" points="67,276.62,71,267.62,67,271.62,63,267.62,67,276.62" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="233" x="68" y="230.212">Отмена [запрос от владельца брони]</text><!--
+@startuml
+state "Подтверждена" as Confirmed
+state "Отменена" as Canceled
+[*] - -> Confirmed : Создание [интервал корректен\nи нет пересечения с подтвержденной бронью той же камеры]
+Confirmed - -> Canceled : Отмена [запрос от владельца брони]
+note right of Canceled
+  Запись сохраняется.
+  Интервал доступен для новых броней,
+  если его не блокирует другая бронь.
+end note
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 20:10:25 MSK 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-deb13u1-Debian
+Operating System: Linux
+OS Version: 6.18.64
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>

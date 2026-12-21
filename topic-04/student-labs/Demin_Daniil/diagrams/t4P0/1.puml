@@ -1,0 +1,19 @@
+@startuml
+left to right direction
+actor "Клиент" as Client
+actor "Сотрудник проката" as Staff
+rectangle "Система проката" {
+  usecase "Подать заявку\nна бронирование" as Submit
+  usecase "Проверить интервал" as Validate
+  usecase "Проверить пересечение\nс подтвержденными бронями" as Check
+  usecase "Посмотреть свои брони" as Own
+  usecase "Отменить свою\nподтвержденную бронь" as Cancel
+  usecase "Посмотреть все брони" as All
+}
+Client --> Submit
+Client --> Own
+Client --> Cancel
+Staff --> All
+Submit ..> Validate : <<include>>
+Submit ..> Check : <<include>>
+@enduml

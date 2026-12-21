@@ -1,0 +1,11 @@
+@startuml
+state "Подтверждена" as Confirmed
+state "Отменена" as Cancelled
+
+[*] --> Confirmed : Создание брони после проверки заявки
+Confirmed --> Cancelled : Отменить [инициатор — клиент этой брони]
+note right of Cancelled
+  Запись сохраняется.
+  Бронь не блокирует интервал.
+end note
+@enduml

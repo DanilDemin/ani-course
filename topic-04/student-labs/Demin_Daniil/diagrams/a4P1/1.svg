@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="401px" preserveAspectRatio="none" style="width:835px;height:401px;" version="1.1" viewBox="0 0 835 401" width="835px" zoomAndPan="magnify"><defs><filter height="300%" id="fcofjfymjkr0w" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--cluster Система проката камер--><rect fill="#FFFFFF" filter="url(#fcofjfymjkr0w)" height="361" style="stroke: #000000; stroke-width: 1.5;" width="256" x="182" y="24"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="174" x="223" y="44.5359">Система проката камер</text><ellipse cx="310.0894" cy="85.8341" fill="#FEFECE" filter="url(#fcofjfymjkr0w)" rx="71.5894" ry="19.3341" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="97" x="261.5894" y="93.884">Подать заявку</text><ellipse cx="309.8864" cy="163.9773" fill="#FEFECE" filter="url(#fcofjfymjkr0w)" rx="102.8864" ry="22.9773" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="163" x="228.3864" y="172.0272">Посмотреть свои брони</text><ellipse cx="310.1409" cy="255.8752" fill="#FEFECE" filter="url(#fcofjfymjkr0w)" rx="112.1409" ry="33.3752" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="107" x="256.6409" y="248.9996">Отменить свою</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="166" x="227.1409" y="272.0995">подтвержденную бронь</text><ellipse cx="310.2498" cy="347.25" fill="#FEFECE" filter="url(#fcofjfymjkr0w)" rx="99.2498" ry="22.25" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="154" x="233.2498" y="355.2999">Посмотреть все брони</text><!--entity Client--><ellipse cx="72" cy="129" fill="#FEFECE" filter="url(#fcofjfymjkr0w)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 2.0;"/><path d="M72,137 L72,164 M59,145 L85,145 M72,164 L59,179 M72,164 L85,179 " fill="none" filter="url(#fcofjfymjkr0w)" style="stroke: #A80036; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="50" x="47" y="204.5359">Клиент</text><!--entity Staff--><ellipse cx="72" cy="312" fill="#FEFECE" filter="url(#fcofjfymjkr0w)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 2.0;"/><path d="M72,320 L72,347 M59,328 L85,328 M72,347 L59,362 M72,347 L85,362 " fill="none" filter="url(#fcofjfymjkr0w)" style="stroke: #A80036; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="132" x="6" y="387.5359">Сотрудник проката</text><path d="M482,38 L482,82 L381.55,86 L482,90 L482,133.8001 A0,0 0 0 0 482,133.8001 L823,133.8001 A0,0 0 0 0 823,133.8001 L823,48 L813,38 L482,38 A0,0 0 0 0 482,38 " fill="#FBFB77" filter="url(#fcofjfymjkr0w)" style="stroke: #A80036; stroke-width: 1.0;"/><path d="M813,38 L813,48 L823,48 L813,38 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="279" x="488" y="60.212">Входные данные — камера, начало и конец.</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="320" x="488" y="81.662">При конфликте система сообщает причину отказа.</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="272" x="488" y="103.1121">Для корректного интервала без конфликта</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="316" x="488" y="124.5621">система создает бронь в статусе «Подтверждена».</text><path d="M527.5,219 L527.5,252 L422.02,256 L527.5,260 L527.5,293.3501 A0,0 0 0 0 527.5,293.3501 L777.5,293.3501 A0,0 0 0 0 777.5,293.3501 L777.5,229 L767.5,219 L527.5,219 A0,0 0 0 0 527.5,219 " fill="#FBFB77" filter="url(#fcofjfymjkr0w)" style="stroke: #A80036; stroke-width: 1.0;"/><path d="M767.5,219 L767.5,229 L777.5,229 L767.5,219 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="186" x="533.5" y="241.212">Бронь принадлежит клиенту.</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="221" x="533.5" y="262.662">Статус меняется с «Подтверждена»</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="229" x="533.5" y="284.1121">на «Отменена». Запись сохраняется.</text><!--link Client to Submit--><path d="M97.19,153.24 C117.46,144.45 147.29,132.05 174,123 C200.82,113.92 231.18,105.44 256.32,98.9 " fill="none" id="Client-Submit" style="stroke: #A80036; stroke-width: 1.0;"/><!--link Client to Mine--><path d="M97.37,164 C123.39,164 166.38,164 206.84,164 " fill="none" id="Client-Mine" style="stroke: #A80036; stroke-width: 1.0;"/><!--link Client to Cancel--><path d="M97.06,173.6 C117.5,181.74 147.65,193.71 174,204 C195.52,212.41 219.01,221.49 240.27,229.67 " fill="none" id="Client-Cancel" style="stroke: #A80036; stroke-width: 1.0;"/><!--link Staff to All--><path d="M138.11,347 C160.62,347 186.37,347 210.94,347 " fill="none" id="Staff-All" style="stroke: #A80036; stroke-width: 1.0;"/><!--
+@startuml
+left to right direction
+actor "Клиент" as Client
+actor "Сотрудник проката" as Staff
+rectangle "Система проката камер" {
+  usecase "Подать заявку" as Submit
+  usecase "Посмотреть свои брони" as Mine
+  usecase "Отменить свою\nподтвержденную бронь" as Cancel
+  usecase "Посмотреть все брони" as All
+}
+Client - - Submit
+Client - - Mine
+Client - - Cancel
+Staff - - All
+note right of Submit
+  Входные данные — камера, начало и конец.
+  При конфликте система сообщает причину отказа.
+  Для корректного интервала без конфликта
+  система создает бронь в статусе «Подтверждена».
+end note
+note right of Cancel
+  Бронь принадлежит клиенту.
+  Статус меняется с «Подтверждена»
+  на «Отменена». Запись сохраняется.
+end note
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 20:10:25 MSK 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-deb13u1-Debian
+Operating System: Linux
+OS Version: 6.18.64
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>

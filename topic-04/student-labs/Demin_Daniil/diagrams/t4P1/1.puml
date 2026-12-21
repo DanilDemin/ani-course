@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+actor "Клиент" as Client
+actor "Сотрудник проката" as Employee
+rectangle "Система проката" {
+  usecase "Подать заявку" as Submit
+  usecase "Проверить интервал\nи пересечение" as Check
+  usecase "Просмотреть свои брони" as Own
+  usecase "Отменить свою\nподтвержденную бронь" as Cancel
+  usecase "Просмотреть все брони" as All
+}
+Client -- Submit
+Client -- Own
+Client -- Cancel
+Employee -- All
+Submit ..> Check : <<include>>
+note right of Cancel
+  Отмена сохраняет запись;
+  отмененная бронь не блокирует интервал.
+end note
+@enduml

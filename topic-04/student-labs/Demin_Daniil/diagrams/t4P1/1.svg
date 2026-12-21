@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="468px" preserveAspectRatio="none" style="width:849px;height:468px;" version="1.1" viewBox="0 0 849 468" width="849px" zoomAndPan="magnify"><defs><filter height="300%" id="f1bsjkldtr42y1" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--cluster Система проката--><rect fill="#FFFFFF" filter="url(#f1bsjkldtr42y1)" height="363" style="stroke: #000000; stroke-width: 1.5;" width="621" x="185" y="24.5"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="125" x="433" y="45.0359">Система проката</text><ellipse cx="313.0894" cy="86.3341" fill="#FEFECE" filter="url(#f1bsjkldtr42y1)" rx="71.5894" ry="19.3341" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="97" x="264.5894" y="94.384">Подать заявку</text><ellipse cx="690.5082" cy="100.7494" fill="#FEFECE" filter="url(#f1bsjkldtr42y1)" rx="99.5082" ry="33.7494" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="145" x="618.0082" y="100.0535">Проверить интервал</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="104" x="638.5082" y="123.1534">и пересечение</text><ellipse cx="313.0907" cy="164.7181" fill="#FEFECE" filter="url(#f1bsjkldtr42y1)" rx="106.5907" ry="23.7181" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="172" x="227.0907" y="172.7681">Просмотреть свои брони</text><ellipse cx="313.1409" cy="256.3752" fill="#FEFECE" filter="url(#f1bsjkldtr42y1)" rx="112.1409" ry="33.3752" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="107" x="259.6409" y="249.4996">Отменить свою</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="166" x="230.1409" y="272.5995">подтвержденную бронь</text><ellipse cx="312.8864" cy="348.4773" fill="#FEFECE" filter="url(#f1bsjkldtr42y1)" rx="102.8864" ry="22.9773" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="163" x="231.3864" y="356.5272">Просмотреть все брони</text><!--entity Client--><ellipse cx="72" cy="129.5" fill="#FEFECE" filter="url(#f1bsjkldtr42y1)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 2.0;"/><path d="M72,137.5 L72,164.5 M59,145.5 L85,145.5 M72,164.5 L59,179.5 M72,164.5 L85,179.5 " fill="none" filter="url(#f1bsjkldtr42y1)" style="stroke: #A80036; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="50" x="47" y="205.0359">Клиент</text><!--entity Employee--><ellipse cx="72" cy="313.5" fill="#FEFECE" filter="url(#f1bsjkldtr42y1)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 2.0;"/><path d="M72,321.5 L72,348.5 M59,329.5 L85,329.5 M72,348.5 L59,363.5 M72,348.5 L85,363.5 " fill="none" filter="url(#f1bsjkldtr42y1)" style="stroke: #A80036; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="132" x="6" y="389.0359">Сотрудник проката</text><path d="M544,404 L544,456.9 L837,456.9 L837,414 L827,404 L544,404 " fill="#FBFB77" filter="url(#f1bsjkldtr42y1)" style="stroke: #A80036; stroke-width: 1.0;"/><path d="M827,404 L827,414 L837,414 L827,404 " fill="#FBFB77" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="164" x="550" y="426.212">Отмена сохраняет запись;</text><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="272" x="550" y="447.662">отмененная бронь не блокирует интервал.</text><!--link Client to Submit--><path d="M97.1,154.14 C118.01,145.36 149.2,132.76 177,123.5 C203.86,114.55 234.23,106.09 259.36,99.52 " fill="none" id="Client-Submit" style="stroke: #A80036; stroke-width: 1.0;"/><!--link Client to Own--><path d="M97.23,164.5 C123.1,164.5 165.88,164.5 206.47,164.5 " fill="none" id="Client-Own" style="stroke: #A80036; stroke-width: 1.0;"/><!--link Client to Cancel--><path d="M97.34,174.21 C118.39,182.58 149.66,194.95 177,205.5 C198.15,213.66 221.22,222.43 242.21,230.35 " fill="none" id="Client-Cancel" style="stroke: #A80036; stroke-width: 1.0;"/><!--link Employee to All--><path d="M138.31,348.5 C160.42,348.5 185.68,348.5 209.95,348.5 " fill="none" id="Employee-All" style="stroke: #A80036; stroke-width: 1.0;"/><!--link Submit to Check--><path d="M384.19,89.12 C440.97,91.23 521.75,94.25 585.96,96.64 " fill="none" id="Submit-Check" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><polygon fill="#A80036" points="591.33,96.84,582.4847,92.5087,586.3334,96.6544,582.1877,100.5032,591.33,96.84" style="stroke: #A80036; stroke-width: 1.0;"/><text fill="#000000" font-family="sans-serif" font-size="13" lengthAdjust="spacingAndGlyphs" textLength="57" x="456" y="87.712">«include»</text><!--link Cancel to GMN200--><path d="M378.27,283.9 C393.82,291.11 410.2,299.2 425,307.5 C480.58,338.68 486.33,360.38 544,387.5 C556.99,393.61 571.04,399.07 585.12,403.87 " fill="none" id="Cancel-GMN200" style="stroke: #A80036; stroke-width: 1.0; stroke-dasharray: 7.0,7.0;"/><!--
+@startuml
+left to right direction
+actor "Клиент" as Client
+actor "Сотрудник проката" as Employee
+rectangle "Система проката" {
+  usecase "Подать заявку" as Submit
+  usecase "Проверить интервал\nи пересечение" as Check
+  usecase "Просмотреть свои брони" as Own
+  usecase "Отменить свою\nподтвержденную бронь" as Cancel
+  usecase "Просмотреть все брони" as All
+}
+Client - - Submit
+Client - - Own
+Client - - Cancel
+Employee - - All
+Submit ..> Check : <<include>>
+note right of Cancel
+  Отмена сохраняет запись;
+  отмененная бронь не блокирует интервал.
+end note
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 20:10:25 MSK 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-deb13u1-Debian
+Operating System: Linux
+OS Version: 6.18.64
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>

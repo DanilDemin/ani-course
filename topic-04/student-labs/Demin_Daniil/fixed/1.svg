@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" contentScriptType="application/ecmascript" contentStyleType="text/css" height="429px" preserveAspectRatio="none" style="width:449px;height:429px;" version="1.1" viewBox="0 0 449 429" width="449px" zoomAndPan="magnify"><defs><filter height="300%" id="fsr2c0zxdospz" width="300%" x="-1" y="-1"><feGaussianBlur result="blurOut" stdDeviation="2.0"/><feColorMatrix in="blurOut" result="blurOut2" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .4 0"/><feOffset dx="4.0" dy="4.0" in="blurOut2" result="blurOut3"/><feBlend in="SourceGraphic" in2="blurOut3" mode="normal"/></filter></defs><g><!--cluster Система бронирования камер--><rect fill="#FFFFFF" filter="url(#fsr2c0zxdospz)" height="389" style="stroke: #000000; stroke-width: 1.5;" width="256" x="182" y="24"/><text fill="#000000" font-family="sans-serif" font-size="14" font-weight="bold" lengthAdjust="spacingAndGlyphs" textLength="222" x="199" y="44.5359">Система бронирования камер</text><ellipse cx="309.896" cy="100.2023" fill="#FEFECE" filter="url(#fsr2c0zxdospz)" rx="85.396" ry="34.2023" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="97" x="261.396" y="94.578">Подать заявку</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="122" x="248.896" y="117.6779">на бронирование</text><ellipse cx="309.8864" cy="191.9773" fill="#FEFECE" filter="url(#fsr2c0zxdospz)" rx="102.8864" ry="22.9773" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="163" x="228.3864" y="200.0272">Посмотреть свои брони</text><ellipse cx="310.1409" cy="283.8752" fill="#FEFECE" filter="url(#fsr2c0zxdospz)" rx="112.1409" ry="33.3752" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="107" x="256.6409" y="276.9996">Отменить свою</text><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="166" x="227.1409" y="300.0995">подтвержденную бронь</text><ellipse cx="310.2498" cy="375.25" fill="#FEFECE" filter="url(#fsr2c0zxdospz)" rx="99.2498" ry="22.25" style="stroke: #A80036; stroke-width: 1.5;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="154" x="233.2498" y="383.2999">Посмотреть все брони</text><!--entity Client--><ellipse cx="72" cy="157" fill="#FEFECE" filter="url(#fsr2c0zxdospz)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 2.0;"/><path d="M72,165 L72,192 M59,173 L85,173 M72,192 L59,207 M72,192 L85,207 " fill="none" filter="url(#fsr2c0zxdospz)" style="stroke: #A80036; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="50" x="47" y="232.5359">Клиент</text><!--entity Employee--><ellipse cx="72" cy="340" fill="#FEFECE" filter="url(#fsr2c0zxdospz)" rx="8" ry="8" style="stroke: #A80036; stroke-width: 2.0;"/><path d="M72,348 L72,375 M59,356 L85,356 M72,375 L59,390 M72,375 L85,390 " fill="none" filter="url(#fsr2c0zxdospz)" style="stroke: #A80036; stroke-width: 2.0;"/><text fill="#000000" font-family="sans-serif" font-size="14" lengthAdjust="spacingAndGlyphs" textLength="132" x="6" y="415.5359">Сотрудник проката</text><!--link Client to Submit--><path d="M97.01,182.06 C117.44,173.65 147.57,161.36 174,151 C197.79,141.68 224.06,131.69 247.05,123.04 " fill="none" id="Client-Submit" style="stroke: #A80036; stroke-width: 1.0;"/><!--link Client to ViewOwn--><path d="M97.37,192 C123.39,192 166.38,192 206.84,192 " fill="none" id="Client-ViewOwn" style="stroke: #A80036; stroke-width: 1.0;"/><!--link Client to Cancel--><path d="M97.06,201.6 C117.5,209.74 147.65,221.71 174,232 C195.52,240.41 219.01,249.49 240.27,257.67 " fill="none" id="Client-Cancel" style="stroke: #A80036; stroke-width: 1.0;"/><!--link Employee to ViewAll--><path d="M138.11,375 C160.62,375 186.37,375 210.94,375 " fill="none" id="Employee-ViewAll" style="stroke: #A80036; stroke-width: 1.0;"/><!--
+@startuml
+left to right direction
+actor "Клиент" as Client
+actor "Сотрудник проката" as Employee
+rectangle "Система бронирования камер" {
+  usecase "Подать заявку\nна бронирование" as Submit
+  usecase "Посмотреть свои брони" as ViewOwn
+  usecase "Отменить свою\nподтвержденную бронь" as Cancel
+  usecase "Посмотреть все брони" as ViewAll
+}
+Client - - Submit
+Client - - ViewOwn
+Client - - Cancel
+Employee - - ViewAll
+@enduml
+
+PlantUML version 1.2019.06(Fri May 24 20:10:25 MSK 2019)
+(GPL source distribution)
+Java Runtime: OpenJDK Runtime Environment
+JVM: OpenJDK 64-Bit Server VM
+Java Version: 21.0.13.1+2-1-deb13u1-Debian
+Operating System: Linux
+OS Version: 6.18.64
+Default Encoding: UTF-8
+Language: en
+Country: null
+--></g></svg>

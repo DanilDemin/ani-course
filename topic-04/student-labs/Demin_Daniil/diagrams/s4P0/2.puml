@@ -1,0 +1,30 @@
+@startuml
+class "Камера" as Camera {
+  серийныйНомер: String
+  модель: String
+}
+class "Клиент" as Client {
+  ФИО: String
+  почта: String
+}
+class "Бронь" as Booking {
+  начало: DateTime
+  конец: DateTime
+  состояние: СостояниеБрони
+  отменить()
+}
+enum "Состояние брони" as BookingStatus {
+  Подтверждена
+  Отменена
+}
+Camera "1" -- "0..*" Booking
+Client "1" -- "0..*" Booking
+Booking ..> BookingStatus
+note right of Booking
+  начало < конец
+  Подтвержденные брони одной камеры не пересекаются.
+  Интервалы A и B пересекаются, если
+  A.начало < B.конец и B.начало < A.конец.
+  После отмены запись сохраняется.
+end note
+@enduml

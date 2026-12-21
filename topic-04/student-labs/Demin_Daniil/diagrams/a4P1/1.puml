@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+actor "Клиент" as Client
+actor "Сотрудник проката" as Staff
+rectangle "Система проката камер" {
+  usecase "Подать заявку" as Submit
+  usecase "Посмотреть свои брони" as Mine
+  usecase "Отменить свою\nподтвержденную бронь" as Cancel
+  usecase "Посмотреть все брони" as All
+}
+Client -- Submit
+Client -- Mine
+Client -- Cancel
+Staff -- All
+note right of Submit
+  Входные данные — камера, начало и конец.
+  При конфликте система сообщает причину отказа.
+  Для корректного интервала без конфликта
+  система создает бронь в статусе «Подтверждена».
+end note
+note right of Cancel
+  Бронь принадлежит клиенту.
+  Статус меняется с «Подтверждена»
+  на «Отменена». Запись сохраняется.
+end note
+@enduml

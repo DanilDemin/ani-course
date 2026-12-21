@@ -1,0 +1,25 @@
+@startuml
+actor "Клиент" as Client
+participant "Система бронирования камер" as System
+
+Client -> System : Подать заявку(камера, начало, конец)
+activate System
+alt начало >= конец
+  System --> Client : Отказ (начало должно быть раньше конца)
+else начало < конец
+  System -> System : Проверить подтвержденные брони той же камеры
+  note right of System
+    Бронь пересекает заявку, если:
+    бронь.начало < заявка.конец
+    и заявка.начало < бронь.конец.
+  end note
+  alt найдена пересекающаяся подтвержденная бронь
+    System --> Client : Отказ (интервал пересекается с подтвержденной бронью)
+  else пересекающейся подтвержденной брони нет
+    create participant "Бронь" as Booking
+    System -> Booking : Создать(клиент, камера, начало, конец) со статусом «Подтверждена»
+    System --> Client : Подтверждение
+  end
+end
+deactivate System
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+class "Камера" as Camera {
+  серийныйНомер
+  модель
+}
+class "Клиент" as Client {
+  ФИО
+  почта
+}
+class "Бронь" as Booking {
+  начало
+  конец
+  статус : СтатусБрони
+}
+enum "СтатусБрони" as Status {
+  Подтверждена
+  Отменена
+}
+class "Заявка" as Application {
+  начало
+  конец
+}
+Booking "0..*" -- "1" Camera
+Booking "0..*" -- "1" Client
+Application "0..*" --> "1" Camera : для
+note right of Application
+  Входные данные операции «Подать заявку».
+  Ограничение для создания брони: начало < конец.
+end note
+@enduml

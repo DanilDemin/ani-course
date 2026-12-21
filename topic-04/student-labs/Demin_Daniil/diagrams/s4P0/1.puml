@@ -1,0 +1,17 @@
+@startuml
+left to right direction
+actor "Клиент" as Client
+actor "Сотрудник проката" as Employee
+rectangle "Система бронирования камер" {
+  usecase "Подать заявку
+на бронирование" as Submit
+  usecase "Посмотреть свои брони" as ViewOwn
+  usecase "Отменить свою
+подтвержденную бронь" as Cancel
+  usecase "Посмотреть все брони" as ViewAll
+}
+Client -- Submit
+Client -- ViewOwn
+Client -- Cancel
+Employee -- ViewAll
+@enduml
