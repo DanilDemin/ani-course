@@ -1,0 +1,21 @@
+APPROXIMATION USING LEAST-SQUARES FITTING
+
+Abstract: Engineering research often involves the problem of approximation: constructing a function from individual values. These values may be obtained from an experiment, observations of a quantity, or calculations (for example, solving a differential equation numerically yields a table relating values of the variable to approximate values of the solution). Knowledge of the principal methods and formulas for constructing approximating functions is professionally important for students at technical universities. We therefore examine the fundamental ideas of approximation in this paper.
+
+Keywords: approximation, smoothing, least-squares fitting, empirical formula.
+
+###
+
+To obtain a unique solution to an approximation problem, it is necessary to: 1) specify the general form of the approximating function, including its unknown coefficients, and 2) determine the parameter values using a specified criterion of closeness. There are two main approaches to defining closeness: interpolation and smoothing.
+
+Interpolation uses an nth-degree interpolation polynomial that passes directly through every point in a given data set. In this case, the approximating function is expressed as an interpolation polynomial in either Lagrange or Newton form.
+
+Smoothing is performed by constructing an approximating function that passes close to the points in a given data set. The approximating function thus smooths out random noise (or errors). An approximating function obtained by smoothing is called an empirical formula.
+
+The least-squares method is a mathematical method based on determining an approximating function that fits the points in a given set of experimental data as closely as possible. The closeness of the original and approximating functions is defined by a numerical measure: the sum of the squares of the deviations of the experimental data from the approximating curve must be minimized.
+
+The accuracy of the approximation can be assessed using the root-mean-square deviation. The approximating function can also be assessed using the mean approximation error, the average deviation of the calculated values from the actual values. The allowable limit is A < 10%.
+
+A necessary condition for a function to have a minimum is that its partial derivatives with respect to the unknown variables equal zero. We transform the resulting linear system of equations by expanding the brackets and moving the constant terms to the right-hand side.
+
+The graph shows the selected trendline approximating the relationship in the table. It also shows the value of R², a measure of the goodness of fit. This indicator can range from 0 to 1. The higher its value, the better the fit. A value of 0.85 or higher is generally considered to indicate a reliable fit; a lower value is not.

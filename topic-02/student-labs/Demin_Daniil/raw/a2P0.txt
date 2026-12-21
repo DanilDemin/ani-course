@@ -1,0 +1,21 @@
+APPROXIMATION BY THE METHOD OF LEAST SQUARES
+
+Abstract: Engineering research often involves the problem of approximation, that is, constructing a function from a set of discrete values. These values may come from experiments, observations of a quantity of interest, or calculations. For example, solving a differential equation numerically yields a table that pairs values of the independent variable with approximate values of the solution. Knowledge of the basic methods and formulas for constructing approximating functions is important to the professional development of students at technical universities. For this reason, we examine the fundamental concepts of approximation in this paper.
+
+Keywords: approximation, smoothing, least-squares approximation, empirical formula.
+
+###
+
+To obtain a unique solution to an approximation problem, we must (1) specify the general form of the approximating function, including its unknown coefficients, and (2) determine the parameter values using a specified criterion for closeness of fit. There are two main approaches to defining closeness of fit: interpolation and smoothing.
+
+Interpolation uses a polynomial of degree n that passes through every point in the given data set. In this case, the approximating function is expressed as an interpolating polynomial in either Lagrange or Newton form.
+
+Smoothing involves constructing an approximating function that passes close to the points in the given data set. In this way, the approximating function smooths out random noise (or errors). The approximating function obtained by smoothing is called an empirical formula.
+
+The method of least squares is a mathematical technique for finding the approximating function that fits a given set of experimental data points as closely as possible. The closeness of the fit between the original function and the approximating function is measured numerically: the sum of the squared deviations of the experimental data points from the fitted curve must be as small as possible.
+
+The accuracy of the approximation can be assessed using the root mean square deviation. Another measure of the quality of the fit is the mean approximation error, A, which is the average deviation of the calculated values from the actual values. The acceptable range is A < 10%.
+
+A necessary condition for a function to attain a minimum is that its partial derivatives with respect to the unknown variables be zero. We rearrange the resulting system of linear equations by expanding the parentheses and moving the constant terms to the right-hand side of each equation.
+
+The graph shows the selected trendline, which approximates the relationship in the tabulated data. It also displays the coefficient of determination, R², a measure of goodness of fit. This value can range from 0 to 1. The higher the value, the better the fit. As a rule of thumb, the smoothing is considered reliable if R² is 0.85 or higher and unreliable otherwise.

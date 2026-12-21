@@ -1,0 +1,254 @@
+Project library {
+  database_type: 'PostgreSQL'
+  Note: '''
+  Сроки учитываются по календарным датам библиотеки. Моменты операций записываются с часовым поясом. Все преобразования в дату выполняются в едином часовом поясе библиотеки. В день срока возврата просрочки нет.
+  Ограничения между таблицами из примечаний реализуются транзакционными процедурами и триггерами.
+  Изменения выдач сериализуются блокировкой строки читателя, затем экземпляра.
+  Прямые изменения вне процедур запрещены. История сохраняется после отчисления и списания.
+  '''
+}
+
+Table genres {
+  id bigint [pk, increment]
+  name varchar(150) [not null, unique]
+}
+
+Table authors {
+  id bigint [pk, increment]
+  full_name varchar(300) [not null]
+  birth_year int
+  indexes {
+    full_name
+  }
+}
+
+Table books {
+  id bigint [pk, increment]
+  title text [not null]
+  genre_id bigint [not null, ref: > genres.id]
+  indexes {
+    title
+    genre_id
+  }
+  Note: 'Идентификатор обозначает произведение. Совпадения названий допустимы.'
+}
+
+Table book_authors {
+  book_id bigint [not null, ref: > books.id]
+  author_id bigint [not null, ref: > authors.id]
+  indexes {
+    (book_id, author_id) [pk]
+    (author_id, book_id)
+  }
+  Note: 'При завершении транзакции у каждой книги должен быть хотя бы один автор.'
+}
+
+Table editions {
+  id bigint [pk, increment]
+  book_id bigint [not null, ref: > books.id]
+  isbn varchar(17) [unique]
+  publisher text
+  published_year int
+  indexes {
+    book_id
+  }
+}
+
+Table edition_prices {
+  edition_id bigint [not null, ref: > editions.id]
+  valid_from date [not null]
+  price decimal(14,2) [not null, check: `price > 0`]
+  indexes {
+    (edition_id, valid_from) [pk]
+  }
+  Note: '''
+  Все суммы в одной валюте. На дату T действует последняя запись с valid_from <= T.
+  До первого поступления или в день поступления обязательна начальная цена.
+  Переоценка добавляет новую строку со следующего дня или позднее, строго после предыдущей.
+  Изменение, удаление и вставка задним числом запрещены.
+  '''
+}
+
+Table copies {
+  id bigint [pk, increment]
+  inventory_no varchar(60) [not null, unique]
+  edition_id bigint [not null, ref: > editions.id]
+  acquired_on date [not null]
+  indexes {
+    (edition_id, acquired_on)
+  }
+  Note: '''
+  Пополнение фонда создает по строке на физический экземпляр.
+  Количество на дату D рассчитывается для каждого издания, включая издания с нулевым остатком.
+  Учитываются поступления по D включительно за вычетом списаний по D включительно.
+  Для доступного остатка дополнительно исключаются экземпляры на руках и признанные утраченными.
+  '''
+}
+
+Table readers {
+  id bigint [pk, increment]
+  card_no varchar(50) [unique, not null]
+  full_name text [not null]
+  postal_address text [not null]
+  email text
+  registered_on date [not null, default: `CURRENT_DATE`]
+  expelled_on date
+  checks {
+    `expelled_on IS NULL OR expelled_on > registered_on + interval '1 year'`
+  }
+  Note: '''
+  Последняя активность равна самой поздней дате регистрации, выдачи, продления, возврата,
+  подачи заявления или внесения возмещения. Автоматические письма и штрафы не считаются активностью.
+  Отчисление разрешено строго позднее годовщины последней активности при отсутствии открытых
+  выдач и неоплаченных возмещений. Отчисленный читатель остается в отчетах.
+  '''
+}
+
+Enum closure_kind {
+  returned
+  declared_lost
+  unreturned
+}
+
+Table loans {
+  id bigint [pk, increment]
+  reader_id bigint [not null, ref: > readers.id]
+  copy_id bigint [not null, ref: > copies.id]
+  issued_at timestamptz [not null, default: `clock_timestamp()`]
+  initial_due_on date [not null]
+  closed_at timestamptz
+  closure closure_kind
+  indexes {
+    (reader_id, closed_at)
+    (copy_id, closed_at)
+    issued_at
+    (closure, closed_at)
+  }
+  checks {
+    `initial_due_on > issued_at::date`
+    `(closed_at IS NULL) = (closure IS NULL)`
+    `closed_at IS NULL OR closed_at > issued_at`
+  }
+  Note: '''
+  Открытая выдача имеет closed_at IS NULL. Добавить частичный уникальный индекс PostgreSQL
+  CREATE UNIQUE INDEX one_open_loan ON loans(copy_id) WHERE closed_at IS NULL.
+  Выдавать только зарегистрированному действующему читателю с менее чем тремя открытыми выдачами,
+  если ни у одной из них текущий срок не раньше даты выдачи.
+  Экземпляр должен быть оприходован, свободен и никогда ранее не признан утраченным или списанным.
+  Время выдачи строго позже момента предыдущего закрытия по экземпляру и всех предыдущих
+  возвратов читателя, в том числе в тот же день. Триггер проверяет это под блокировками.
+  Дополнительно при наличии btree_gist установить EXCLUDE USING gist
+  (copy_id WITH =, tstzrange(issued_at, closed_at, '[]') WITH &&).
+  Моменты фиксируются сервером после получения блокировок. Закрытие строго позже всех продлений. Операции выполняются в хронологическом порядке.
+  Текущий срок D равен последнему new_due_on либо initial_due_on при отсутствии продлений.
+  При приеме ставятся returned и дата возврата. Перед каждым продлением, приемом, новой выдачей или заявлением под блокировками проверить
+  все открытые выдачи читателя по прежним срокам. Если дата операции строго позже D + один
+  календарный год, сначала оформить штраф и закрыть соответствующую выдачу. Продление,
+  возврат или заявление по ней отклонить с возвратом статуса без отката начисления.
+  Проверка выполняется до записи нового срока и независимо от ежедневного задания.
+  При утрате закрытие, оформление платежного документа и блокировка экземпляра выполняются атомарно.
+  '''
+}
+
+Table renewals {
+  loan_id bigint [not null, ref: > loans.id]
+  ordinal smallint [not null, check: `ordinal BETWEEN 1 AND 3`]
+  renewed_at timestamptz [not null]
+  new_due_on date [not null]
+  indexes {
+    (loan_id, ordinal) [pk]
+  }
+  checks {
+    `new_due_on > renewed_at::date`
+  }
+  Note: 'Только для открытой выдачи. Номера идут подряд с 1. Момент операции строго позже выдачи и всех предыдущих продлений. Новый срок строго позже прежнего. Записи неизменяемы.'
+}
+
+Table overdue_letters {
+  id bigint [pk, increment]
+  loan_id bigint [not null, ref: > loans.id]
+  due_on date [not null]
+  generated_on date [not null]
+  body text [not null]
+  indexes {
+    (loan_id, due_on) [unique]
+  }
+  checks {
+    `generated_on > due_on + interval '1 month'`
+  }
+  Note: '''
+  Ежедневно для открытых выдач с текущим сроком D = due_on формируется одно письмо на срок.
+  Шаблон «Уважаемый читатель {ФИО}! Вы нарушили срок возврата книги „{название}“,
+  инвентарный номер {номер}. Книгу следовало вернуть до {D} включительно.
+  Требуем немедленно вернуть книгу в библиотеку.» Сохраняется готовый текст.
+  '''
+}
+
+Table loss_applications {
+  loan_id bigint [pk, ref: - loans.id]
+  application_no varchar(60) [unique, not null]
+  submitted_on date [not null]
+  statement text [not null]
+  Note: 'Заявление принимает библиотека от держателя открытой выдачи не позднее D + один календарный год, включая время до наступления срока. В тот же день выдача закрывается как declared_lost и оформляется возмещение.'
+}
+
+Enum charge_kind {
+  compensation
+  fine
+}
+
+Table receipts {
+  id bigint [pk, increment]
+  loan_id bigint [not null, unique, ref: - loans.id]
+  kind charge_kind [not null]
+  issued_on date [not null]
+  due_on date [not null]
+  edition_price decimal(14,2) [not null, check: `edition_price > 0`]
+  amount decimal(15,2) [not null]
+  paid_on date
+  indexes {
+    (paid_on, kind)
+  }
+  checks {
+    `paid_on IS NULL OR paid_on >= issued_on`
+    `(kind = 'fine' AND issued_on > due_on + interval '1 year' AND amount = 3 * edition_price AND paid_on IS NOT NULL AND paid_on = issued_on) OR (kind = 'compensation' AND issued_on <= due_on + interval '1 year' AND amount = edition_price)`
+  }
+  Note: '''
+  Номер квитанции равен id. Дата оформления равна дате закрытия выдачи.
+  Триггер копирует текущий срок и цену из edition_prices на дату оформления квитанции.
+  Ежедневно при просрочке строго больше календарного года открытая выдача закрывается как
+  unreturned с автоматически оплаченной штрафной квитанцией, экземпляр признается утерянным.
+  Для declared_lost обязательны заявление и квитанция compensation, оплата фиксируется при поступлении.
+  Для returned квитанции и заявления запрещены. Каждый случай утраты имеет ровно одну квитанцию.
+  '''
+}
+
+Table write_offs {
+  loan_id bigint [pk, ref: - receipts.loan_id]
+  act_no varchar(60) [not null]
+  written_off_on date [not null]
+  indexes {
+    written_off_on
+  }
+  Note: 'Списание возможно только по квитанции об утрате или невозврате и не раньше ее оформления. Экземпляр и основание определяются через выдачу. Один акт может охватывать несколько экземпляров.'
+}
+
+Note reports {
+  '''
+  Для отчетов используется полуоткрытый интервал [начало, конец). Год начинается 1 января.
+  Популярность книг определяется числом выдач по issued_at с группировкой по books.id через copies и editions.
+  Продления не считаются выдачами. Каждому соавтору засчитывается одна выдача книги через book_authors.
+  Ранжирование по убыванию количества выдач.
+  Прочитанной считается каждая возвращенная книга. Сгруппировать возвраты returned по closed_at за год
+  и reader_id, присоединить ко всем читателям, зарегистрированным до конца интервала (registered_on < начало следующего года), включая отчисленных, левым соединением, заменить пропуски нулями,
+  сортировать по убыванию количества, затем по reader_id.
+  Жанровые предпочтения за год показывают количество выдач по жанру и долю от всех выдач за год.
+  Финансовый отчет отдельно суммирует стоимость экземпляров на начало года, поступления по acquired_on,
+  списания по written_off_on, переоценки и остаток на конец года.
+  Входящий остаток оценивается по ценам на 31 декабря предыдущего года, исходящий на 31 декабря отчетного.
+  Поступления и списания оцениваются по действующей цене на дату операции.
+  Для каждой смены цены умножить разницу новой и прежней цены на число экземпляров данного
+  издания на конец предыдущего дня. Смена цены предшествует движениям фонда в этот день.
+  Конечный фонд равен начальному плюс поступления и сумма переоценок за вычетом списаний. Отдельно суммировать оплаченные штрафы и возмещения по paid_on и kind.
+  '''
+}

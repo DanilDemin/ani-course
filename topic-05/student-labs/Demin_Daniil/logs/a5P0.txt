@@ -1,0 +1,22 @@
+...............................                                          [100%]
+=============================== warnings summary ===============================
+../../opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14
+  /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+31 passed, 1 warning in 0.05s
+
+************* Module bowling
+bowling.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+bowling.py:1:0: C0115: Missing class docstring (missing-class-docstring)
+bowling.py:11:4: C0116: Missing function or method docstring (missing-function-docstring)
+bowling.py:14:11: C0123: Use isinstance() rather than type() for a typecheck. (unidiomatic-typecheck)
+bowling.py:35:4: C0116: Missing function or method docstring (missing-function-docstring)
+
+----------------------------------------------------------------------
+Your code has been rated at 8.68/10 -- below fail-under threshold (10)
+

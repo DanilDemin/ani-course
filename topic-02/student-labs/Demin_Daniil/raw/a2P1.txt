@@ -1,0 +1,21 @@
+APPROXIMATION BY LEAST-SQUARES APPROXIMATION
+
+Abstract: Engineering research often involves the problem of approximation—constructing a function from discrete values. These values may be obtained from an experiment, observations of a quantity, or calculations (for example, solving a differential equation numerically yields a table of values of the variable and the corresponding approximate values of the solution). Knowledge of the basic methods and formulas for constructing approximating functions is important for the professional development of students at technical universities. We therefore examine the fundamental ideas of approximation in this paper.
+
+Keywords: approximation, smoothing, least-squares approximation, empirical formula.
+
+###
+
+To obtain a unique solution to the approximation problem, it is necessary to 1) specify the general form of the approximating function with unknown coefficients, 2) determine the parameter values using a given closeness criterion. There are two main approaches to defining closeness—interpolation and smoothing.
+
+Interpolation uses an interpolation polynomial of degree n that passes exactly through every point in the given data set. In this case, the approximating function is expressed as an interpolation polynomial in either Lagrange or Newton form.
+
+Smoothing involves constructing an approximating function that passes close to the points in the given data set. The approximating function thus smooths out all random noise (or errors). The approximating function obtained by smoothing is called an empirical formula.
+
+The least squares method is a mathematical method for finding the approximating function that fits the points in a given set of experimental data as closely as possible. The closeness of the original function to the approximating function is quantified by the sum of the squared deviations of the experimental data from the approximating curve, which must be minimized.
+
+The accuracy of the approximation can be assessed using the root mean square deviation. Another measure of the quality of the approximating function is the mean approximation error—the mean deviation of the calculated values from the actual values. The acceptable limit is A < 10%.
+
+A necessary condition for a function to attain a minimum is that its partial derivatives with respect to the unknown variables vanish. We transform the resulting system of linear equations by expanding the expressions in parentheses and moving the constant terms to the right-hand side.
+
+The graph will show the selected trendline approximating the relationship given in the table. It will also show the value of the parameter R2, the coefficient of determination, which measures the reliability of the approximation. This measure can range from 0 to 1. The higher its value, the more reliable the approximation. Smoothing is generally considered reliable if this value is 0.85 or higher and unreliable otherwise.
